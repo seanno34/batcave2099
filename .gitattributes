@@ -1,0 +1,4 @@
+*.map text eol=lf
+*.zone text eol=crlf
+*.gsc text eol=crlf
+*.csc text eol=crlf

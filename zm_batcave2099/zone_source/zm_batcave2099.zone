@@ -1,0 +1,18 @@
+>class,zm_mod_level
+>group,modtools
+
+xmodel,skybox_default_night
+material,luts_t7_default
+fog,zm_batcave2099
+fx,water/fx_water_fall_sector
+fx,water/fx_water_sheet_line_100
+
+// BSP
+col_map,maps/zm/zm_batcave2099.d3dbsp
+gfx_map,maps/zm/zm_batcave2099.d3dbsp
+
+// Audio
+sound,zm_batcave2099
+
+scriptparsetree,scripts/zm/zm_batcave2099.gsc
+scriptparsetree,scripts/zm/zm_batcave2099.csc

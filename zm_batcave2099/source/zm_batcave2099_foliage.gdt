@@ -1,0 +1,56 @@
+{
+	"mtl_batcave_albizia_bark" [ "mtl_p7_foliage_tree_albizia_bark" ]
+	{
+		"materialType" "lit"
+	}
+	"mtl_batcave_albizia_branch" [ "mtl_p7_foliage_tree_albizia_branch" ]
+	{
+		"materialType" "lit_alphatest_nocull"
+	}
+	"mtl_batcave_albizia_leaves" [ "mtl_p7_foliage_tree_albizia_leaves" ]
+	{
+		"materialType" "vegetation"
+	}
+	"mtl_batcave_albizia_leaves2" [ "mtl_p7_foliage_tree_albizia_leaves2" ]
+	{
+		"materialType" "vegetation"
+	}
+	"mtl_batcave_weeds" [ "mtl_p7_foliage_weeds" ]
+	{
+		"materialType" "vegetation"
+	}
+	"mtl_batcave_ginger" [ "mtl_p7_foliage_wild_ginger" ]
+	{
+		"materialType" "vegetation"
+	}
+	"mtl_batcave_bamboo_leaves" [ "mtl_p7_foliage_bamboo_leaves" ]
+	{
+		"materialType" "vegetation"
+	}
+	"mtl_batcave_bamboo_trunk" [ "mtl_p7_foliage_bamboo_trunk_a" ]
+	{
+		"materialType" "lit"
+	}
+	"p7_batcave_tree" [ "p7_foliage_tree_albizia_tall_full" ]
+	{
+		"scale" "0.22"
+		"skinOverride" "mtl_p7_foliage_tree_albizia_bark mtl_batcave_albizia_bark\r\nmtl_p7_foliage_tree_albizia_bark_sway mtl_batcave_albizia_bark\r\nmtl_p7_foliage_tree_albizia_branch mtl_batcave_albizia_branch\r\nmtl_p7_foliage_tree_albizia_branch_sway mtl_batcave_albizia_branch\r\nmtl_p7_foliage_tree_albizia_leaves mtl_batcave_albizia_leaves\r\nmtl_p7_foliage_tree_albizia_leaves_sway mtl_batcave_albizia_leaves\r\nmtl_p7_foliage_tree_albizia_leaves2 mtl_batcave_albizia_leaves2\r\nmtl_p7_foliage_tree_albizia_leaves2_sway mtl_batcave_albizia_leaves2\r\n"
+	}
+	"p7_batcave_bush" [ "p7_foliage_tree_acacia_bush" ]
+	{
+		"skinOverride" "mtl_p7_foliage_bamboo_leaves mtl_batcave_bamboo_leaves\r\nmtl_p7_foliage_bamboo_trunk_a mtl_batcave_bamboo_trunk\r\n"
+	}
+	"p7_batcave_weed_lrg" [ "p7_foliage_weed_cluster_lrg" ]
+	{
+		"skinOverride" "mtl_p7_foliage_weeds mtl_batcave_weeds\r\n"
+	}
+	"p7_batcave_weed_sml" [ "p7_foliage_weed_cluster_sml_a" ]
+	{
+		"skinOverride" "mtl_p7_foliage_weeds mtl_batcave_weeds\r\n"
+	}
+	"p7_batcave_ginger" [ "p7_foliage_wild_ginger_cover_32_tall" ]
+	{
+		"scale" "1.4"
+		"skinOverride" "mtl_p7_foliage_wild_ginger mtl_batcave_ginger\r\n"
+	}
+}
