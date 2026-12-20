@@ -4,7 +4,7 @@ iwmap 4
 "The Map" flags expanded 
 // entity 0
 {
-guid "{8F8C5FC2-FB29-11F1-A216-CC6146F8981A}"
+guid "{AC41DAFD-FC47-11F1-A216-CC6146F8981A}"
 "classname" "worldspawn"
 "fsi" "zm_batcave2099"
 "lightingquality" "1024"
@@ -412,6 +412,82 @@ guid "{8F8C5FC2-FB29-11F1-A216-CC6146F8981A}"
  ( 64 2160 208 ) ( -176 2160 208 ) ( -176 2160 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( 64 1964 208 ) ( 64 2160 208 ) ( 64 2160 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
  ( -176 2160 208 ) ( -176 1964 208 ) ( -176 1964 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 39
+{
+ guid "{C2099A20-000B-4000-8000-000000000039}"
+ ( -160 1900 176 ) ( -112 1900 176 ) ( -160 1900 128 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1964 128 ) ( -112 1964 176 ) ( -160 1964 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1900 176 ) ( -160 1964 176 ) ( -112 1964 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1900 128 ) ( -160 1964 128 ) ( -160 1964 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -112 1900 176 ) ( -112 1964 176 ) ( -160 1964 128 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 40
+{
+ guid "{C2099A20-000B-4000-8000-000000000040}"
+ ( 0 1900 176 ) ( 48 1900 176 ) ( 48 1900 128 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1964 128 ) ( 48 1964 176 ) ( 0 1964 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 0 1900 176 ) ( 0 1964 176 ) ( 48 1964 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1900 176 ) ( 48 1964 176 ) ( 48 1964 128 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1900 128 ) ( 48 1964 128 ) ( 0 1964 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 41
+{
+ guid "{C2099A20-000B-4000-8000-000000000041}"
+ ( -160 1900 16 ) ( -160 1900 64 ) ( -112 1900 16 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1964 16 ) ( -112 1964 16 ) ( -160 1964 64 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1900 16 ) ( -112 1900 16 ) ( -160 1964 16 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1900 16 ) ( -160 1964 16 ) ( -160 1900 64 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1900 64 ) ( -160 1964 64 ) ( -112 1900 16 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 42
+{
+ guid "{C2099A20-000B-4000-8000-000000000042}"
+ ( 48 1900 16 ) ( 0 1900 16 ) ( 48 1900 64 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1964 16 ) ( 48 1964 64 ) ( 0 1964 16 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1900 16 ) ( 48 1964 16 ) ( 0 1900 16 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1900 16 ) ( 48 1900 64 ) ( 48 1964 16 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1900 64 ) ( 0 1900 16 ) ( 48 1964 64 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 43
+{
+ guid "{C2099A20-000B-4000-8000-000000000043}"
+ ( -88 1900 150 ) ( -52 1900 150 ) ( -52 1964 150 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -88 1964 176 ) ( -52 1964 176 ) ( -52 1900 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -88 1900 176 ) ( -52 1900 176 ) ( -52 1900 150 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -52 1964 176 ) ( -88 1964 176 ) ( -88 1964 150 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -52 1900 176 ) ( -52 1964 176 ) ( -52 1964 150 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -88 1964 176 ) ( -88 1900 176 ) ( -88 1900 150 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 44
+{
+ guid "{C2099A20-000B-4000-8000-000000000044}"
+ ( -20 1900 158 ) ( 12 1900 158 ) ( 12 1964 158 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -20 1964 176 ) ( 12 1964 176 ) ( 12 1900 176 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -20 1900 176 ) ( 12 1900 176 ) ( 12 1900 158 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 12 1964 176 ) ( -20 1964 176 ) ( -20 1964 158 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 12 1900 176 ) ( 12 1964 176 ) ( 12 1964 158 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -20 1964 176 ) ( -20 1900 176 ) ( -20 1900 158 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 45
+{
+ guid "{C2099A20-000B-4000-8000-000000000045}"
+ ( -160 1900 88 ) ( -136 1900 88 ) ( -136 1964 88 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1964 124 ) ( -136 1964 124 ) ( -136 1900 124 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1900 124 ) ( -136 1900 124 ) ( -136 1900 88 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -136 1964 124 ) ( -160 1964 124 ) ( -160 1964 88 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -136 1900 124 ) ( -136 1964 124 ) ( -136 1964 88 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( -160 1964 124 ) ( -160 1900 124 ) ( -160 1900 88 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 46
+{
+ guid "{C2099A20-000B-4000-8000-000000000046}"
+ ( 24 1900 78 ) ( 48 1900 78 ) ( 48 1964 78 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 24 1964 118 ) ( 48 1964 118 ) ( 48 1900 118 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 24 1900 118 ) ( 48 1900 118 ) ( 48 1900 78 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1964 118 ) ( 24 1964 118 ) ( 24 1964 78 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 48 1900 118 ) ( 48 1964 118 ) ( 48 1964 78 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 24 1964 118 ) ( 24 1900 118 ) ( 24 1900 78 ) t7_concrete_bare_weathered_01_dark 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 // entity 1
@@ -9299,7 +9375,7 @@ guid "{C2099A20-0007-4000-8000-000000000620}"
 "classname" "fx"
 "angles" "0 90 0"
 "fxdef" "water/fx_water_sheet_line_100"
-"origin" "-50 1876 125"
+"origin" "-146 1876 93"
 "fxstate1" "1"
 "fxstate2" "1"
 "fxstate3" "1"
@@ -10651,4 +10727,413 @@ guid "{C2099A20-0009-4000-8000-000000000686}"
 "shadowmapScale" "1"
 "superellipse" "0.75 1 0.75 1"
 "spawnflags" "84"
+}
+// entity 687
+{
+guid "{C2099A20-000B-4000-8000-000000000687}"
+"classname" "misc_model"
+"angles" "0 25 0"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.92"
+"origin" "-176 1892 20"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 688
+{
+guid "{C2099A20-000B-4000-8000-000000000688}"
+"classname" "misc_model"
+"angles" "0 200 0"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.88"
+"origin" "70 1892 20"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 689
+{
+guid "{C2099A20-000B-4000-8000-000000000689}"
+"classname" "misc_model"
+"angles" "8 110 0"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.55"
+"origin" "-168 1890 94"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 690
+{
+guid "{C2099A20-000B-4000-8000-000000000690}"
+"classname" "misc_model"
+"angles" "6 250 0"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.52"
+"origin" "58 1890 100"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 691
+{
+guid "{C2099A20-000B-4000-8000-000000000691}"
+"classname" "misc_model"
+"angles" "18 40 12"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.42"
+"origin" "-118 1888 118"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 692
+{
+guid "{C2099A20-000B-4000-8000-000000000692}"
+"classname" "misc_model"
+"angles" "16 210 352"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.4"
+"origin" "6 1888 122"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 693
+{
+guid "{C2099A20-000B-4000-8000-000000000693}"
+"classname" "misc_model"
+"angles" "70 90 0"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2.4"
+"origin" "-158 1886 48"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 694
+{
+guid "{C2099A20-000B-4000-8000-000000000694}"
+"classname" "misc_model"
+"angles" "75 270 0"
+"model" "p7_sin_rock_park_01_cluster_h"
+"modelscale" "2.2"
+"origin" "14 1886 42"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 695
+{
+guid "{C2099A20-000B-4000-8000-000000000695}"
+"classname" "misc_model"
+"angles" "20 0 80"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2"
+"origin" "-152 1884 118"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 696
+{
+guid "{C2099A20-000B-4000-8000-000000000696}"
+"classname" "misc_model"
+"angles" "0 30 0"
+"model" "p7_sin_rock_park_01_cluster_a"
+"modelscale" "2.8"
+"origin" "-148 1988 16"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 697
+{
+guid "{C2099A20-000B-4000-8000-000000000697}"
+"classname" "misc_model"
+"angles" "0 200 0"
+"model" "p7_sin_rock_park_01_cluster_c"
+"modelscale" "2.6"
+"origin" "36 1992 16"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 698
+{
+guid "{C2099A20-000B-4000-8000-000000000698}"
+"classname" "misc_model"
+"angles" "0 15 0"
+"model" "p7_sin_rock_park_01_cluster_h"
+"modelscale" "2.6"
+"origin" "-150 1868 16"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 699
+{
+guid "{C2099A20-000B-4000-8000-000000000699}"
+"classname" "misc_model"
+"angles" "0 190 0"
+"model" "p7_sin_rock_park_01_cluster_a"
+"modelscale" "2.5"
+"origin" "52 1866 16"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 700
+{
+guid "{C2099A20-000B-4000-8000-000000000700}"
+"classname" "misc_model"
+"angles" "12 160 0"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.36"
+"origin" "-113 1876 160"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 701
+{
+guid "{7050FF93-FC46-11F1-A216-CC6146F8981A}"
+"classname" "fx"
+"angles" "0 90 0"
+"delay" "-28687"
+"fxdef" "water/fx_water_sheet_line_100"
+"origin" "14 1876 125"
+"fxstate1" "1"
+"fxstate2" "1"
+"fxstate3" "1"
+"fxstate4" "1"
+"primaryLightFraction" "1"
+"timescale" "1"
+}
+// entity 702
+{
+guid "{80774B35-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "18 40 12"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.42"
+"origin" "-54 1888 150"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 703
+{
+guid "{80774B38-FC46-11F1-A216-CC6146F8981A}"
+"classname" "fx"
+"angles" "0 90 0"
+"delay" "-21602"
+"fxdef" "water/fx_water_sheet_line_100"
+"origin" "78 1876 157"
+"fxstate1" "1"
+"fxstate2" "1"
+"fxstate3" "1"
+"fxstate4" "1"
+"primaryLightFraction" "1"
+"timescale" "1"
+}
+// entity 704
+{
+guid "{80774B3B-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "67.7313 332.727 -25.5058"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2"
+"origin" "-129.143 1894.62 32.5607"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 705
+{
+guid "{888AFB0D-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "340 180 -170"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2"
+"origin" "-48.7094 1922.02 23.0747"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 706
+{
+guid "{888AFB0A-FC46-11F1-A216-CC6146F8981A}"
+"classname" "fx"
+"angles" "0 90 0"
+"delay" "-20310"
+"fxdef" "water/fx_water_sheet_line_100"
+"origin" "46 1876 157"
+"fxstate1" "1"
+"fxstate2" "1"
+"fxstate3" "1"
+"fxstate4" "1"
+"primaryLightFraction" "1"
+"timescale" "1"
+}
+// entity 707
+{
+guid "{888AFB07-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "18 40 12"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.42"
+"origin" "-86 1888 150"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 708
+{
+guid "{BE240C92-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "18 40 12"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.42"
+"origin" "-150 1888 118"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 709
+{
+guid "{C97EF2CA-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "16 210 352"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.4"
+"origin" "38 1888 154"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 710
+{
+guid "{D64807EF-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "16 210 352"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.4"
+"origin" "6 1888 154"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 711
+{
+guid "{E0906C0D-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "18 40 12"
+"model" "p7_sin_rock_park_08"
+"modelscale" "0.42"
+"origin" "-118 1888 150"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 712
+{
+guid "{53D06B66-FC47-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "67.7313 332.727 -115.506"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2"
+"origin" "52.3467 1934.44 32.9098"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 713
+{
+guid "{7050FF96-FC46-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "350.609 273.451 -20.2836"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2"
+"origin" "-129.88 1940.75 31.7981"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 714
+{
+guid "{94C675E4-FC47-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "292.269 27.2723 -115.505"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2"
+"origin" "-50.9767 1917.24 16.8253"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
+}
+// entity 715
+{
+guid "{AC41DB04-FC47-11F1-A216-CC6146F8981A}"
+"classname" "misc_model"
+"angles" "350.609 273.451 -20.2836"
+"model" "p7_sin_rock_park_01_cluster_f"
+"modelscale" "2"
+"origin" "-65.88 1940.75 31.7981"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"static" "1"
 }
