@@ -6,6 +6,16 @@ material,luts_t7_default
 fog,zm_batcave2099
 fx,water/fx_water_fall_sector
 fx,water/fx_water_sheet_line_100
+fx,weapon/fx_trail_knife_ballistic
+material,mc/mtl_wpn_t7_knife_combat
+material,mc/mtl_zm_batcave2099_batarang
+xmodel,wpn_t7_loot_ballistic_knife_anim
+xmodel,wpn_batarang_2099_left_view
+xmodel,wpn_batarang_2099_projectile
+weapon,knife_ballistic_zm
+weapon,knife_ballistic_upgraded_zm
+localize,zm_batcave2099
+stringtable,gamedata/weapons/zm/zm_batcave2099_weapons.csv
 
 // BSP
 col_map,maps/zm/zm_batcave2099.d3dbsp
@@ -16,3 +26,4 @@ sound,zm_batcave2099
 
 scriptparsetree,scripts/zm/zm_batcave2099.gsc
 scriptparsetree,scripts/zm/zm_batcave2099.csc
+scriptparsetree,scripts/zm/_zm_weap_ballistic_knife.gsc

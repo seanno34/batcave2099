@@ -1,0 +1,8 @@
+VERSION             "1"
+CONFIG              "C:\trees\cod3\cod3\bin\StringEd.cfg"
+FILENOTES           "zm_batcave2099"
+
+REFERENCE           BATARANG
+LANG_ENGLISH        "Batarang"
+
+ENDMARKER
