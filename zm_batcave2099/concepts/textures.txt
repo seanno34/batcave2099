@@ -1,3 +1,0 @@
-t7_rock_cliff_desert_red 
-t7_plaster_cracked_light_01 
-t7_concrete_bare_weathered_01

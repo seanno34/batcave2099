@@ -21,6 +21,18 @@
 },
 {
  "Type" : "ALIAS",
+ "Name" : "perk_sounds",
+ "Filename" : "perk_sounds.csv",
+ "Specs" : [ ] 
+},
+{
+ "Type" : "ALIAS",
+ "Name" : "weapon_sounds",
+ "Filename" : "weapon_sounds.csv",
+ "Specs" : [ ] 
+},
+{
+ "Type" : "ALIAS",
  "Name" : "zm_batcave2099_aliases",
  "Filename" : "zm_batcave2099_aliases.csv",
  "Specs" : [ ] 

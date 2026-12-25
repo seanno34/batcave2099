@@ -28,7 +28,12 @@ function on_spawn(watcher, player)
 	if(isdefined(endpos))
 	{
 		retrievable_model = spawn("script_model", endpos);
-		retrievable_model setmodel("wpn_batarang_2099_projectile");
+		stuck_model = "wpn_batarang_2099_projectile";
+		if ( isdefined( watcher.weapon ) && watcher.weapon.name == "knife_ballistic_upgraded_zm" )
+		{
+			stuck_model = "wpn_batarang_2099_up_projectile";
+		}
+		retrievable_model setmodel( stuck_model );
 		retrievable_model setowner(player);
 		retrievable_model.owner = player;
 		// Accepted stuck tilt: +70 degrees of pitch. Baking this rotation into the xmodel crashes map load, so keep the tilt here.

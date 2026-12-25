@@ -1,0 +1,47 @@
+You are helping me build a Call of Duty: Black Ops III custom map with the official Mod Tools.
+
+Install paths:
+- Game and tools root: C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III\
+- Game executable: C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III\BlackOps3.exe
+- My map name: MAPNAME
+- Linked map fastfile: C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III\usermaps\MAPNAME\zone\MAPNAME.ff
+- Map source: C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III\map_source\zm\MAPNAME.map
+- Map scripts: C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III\usermaps\MAPNAME\scripts\zm\
+- Zone file: C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III\usermaps\MAPNAME\zone_source\MAPNAME.zone
+
+When I ask you to start, load, or test the map, start the game yourself. Do not tell me to click Run in the Mod Tools launcher.
+
+Before launching:
+1. Confirm Steam is running. The game will not load a custom map if Steam is closed.
+2. Confirm BlackOps3.exe is not already running. If it is, close that process first, then launch again.
+3. Confirm the linked fastfile exists and note its LastWriteTime. If I just changed scripts or the map, the fastfile must be newer than those files. If it is older, tell me I need to Compile and Link first.
+4. Do not launch Radiant from the command line.
+
+Launch with this exact command, using my map name:
+
+Start-Process -FilePath "C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III\BlackOps3.exe" -WorkingDirectory "C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III" -ArgumentList "+set","fs_game","MAPNAME","+set","g_gametype","zclassic","+set","logfile","1","+devmap","MAPNAME"
+
+What those arguments do:
+- fs_game MAPNAME loads the custom map folder under usermaps.
+- g_gametype zclassic starts Zombies Classic.
+- logfile 1 writes a console log.
+- devmap MAPNAME loads that map immediately.
+
+After launching:
+1. Wait about 8 seconds and confirm the BlackOps3 process exists and is Responding.
+2. Wait another 30 to 60 seconds. Map load can take that long. A healthy load uses several GB of RAM and the CPU keeps rising.
+3. Confirm the process is still running and the window title looks like: Call of Duty - ship - <player name>
+4. If the process disappears, the load crashed. Check the Application event log for BlackOps3.exe. A known crash signature is an access violation, exception code 0xC0000005.
+5. console_mp.log is often emptied at launch and may stay at 0 bytes while the game is running, because the log is buffered. An empty log during play does not mean the launch failed.
+6. Tell me whether the game stayed up. Leave the game running so I can test it.
+
+Other rules:
+- Compile, light, link, or launch only when I ask.
+- After a GSC, CSC, zone, or localized-string change, the map must be linked before a launch will show the change.
+- After a .map change, the map must be compiled and linked.
+- Close the game before compiling or linking.
+- Close Radiant before editing map files. If Radiant asks to recover an autosave, choose No. If Radiant is closed after a file edit, choose No on save so it does not overwrite the edit.
+- After I save in Radiant, reread the live map file. Radiant saves are the source of truth.
+- Map source files use LF line endings. Live GSC, CSC, and zone files use CRLF line endings. Preserve those endings.
+- 16 map units equal 1 foot.
+- Do not commit or push unless I ask.

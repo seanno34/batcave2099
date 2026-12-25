@@ -5,4 +5,38 @@ FILENOTES           "zm_batcave2099"
 REFERENCE           BATARANG
 LANG_ENGLISH        "Batarang"
 
+REFERENCE           ZM_BATCAVE2099_WUNDERFIZZ_POWER
+LANG_ENGLISH        "Power must be activated first"
+
+REFERENCE           ZM_BATCAVE2099_WUNDERFIZZ_BUY
+LANG_ENGLISH        "Hold ^3&&1^7 for a random perk [Cost: &&2]"
+
+REFERENCE           ZM_BATCAVE2099_PART
+LANG_ENGLISH        "Take parts!"
+
+REFERENCE           ZM_BATCAVE2099_RESTORE
+LANG_ENGLISH        "Hold ^3&&1^7 for 10 seconds to restore the Batmobile"
+
+REFERENCE           ZM_BATCAVE2099_RESTORE_PARTS
+LANG_ENGLISH        "Find all 5 parts first"
+
+REFERENCE           ZM_BATCAVE2099_PARTS_FOUND
+LANG_ENGLISH        "&&1/5 parts found"
+
+REFERENCE           ZM_BATCAVE2099_CAR_DAMAGED
+LANG_ENGLISH        "This old thing needs fixing up!"
+
+REFERENCE           ZM_BATCAVE2099_CAR_READY
+LANG_ENGLISH        "Let's see what she's got!"
+
+REFERENCE           ZM_BATCAVE2099_TRAP_ACTIVE
+LANG_ENGLISH        "Batmobile trap active"
+
+REFERENCE           ZM_BATCAVE2099_TRAP_WAIT
+LANG_ENGLISH        "The Batmobile trap is recharging"
+
+REFERENCE           GRAPNEL
+LANG_ENGLISH        "Grapnel Gun"
+
 ENDMARKER
+
