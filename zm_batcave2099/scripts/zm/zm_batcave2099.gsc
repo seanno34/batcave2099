@@ -52,6 +52,9 @@
 function autoexec batcave2099_clientfields()
 {
 	clientfield::register( "world", "batcave_restore_flash", 1, 1, "int" );
+	clientfield::register( "world", "batcave_pool_lights", 1, 1, "int" );
+	clientfield::register( "world", "batcave_tunnel_lights", 1, 1, "int" );
+	clientfield::register( "allplayers", "batcave_flashlight", 1, 1, "int" );
 }
 
 function main()
@@ -75,6 +78,9 @@ function main()
 	level thread batcave2099_waterfall_sound();
 	level thread batcave2099_debris_rock_sound();
 	level thread batcave2099_station_power();
+	level thread batcave2099_pool_lights();
+	level thread batcave2099_tunnel_lights();
+	level thread batcave2099_flashlight();
 	level thread batcave2099_wunderfizz();
 	level thread batcave2099_upgraded_hands();
 	level.batcave_vehicle_power_on = false;
@@ -663,6 +669,89 @@ function batcave2099_station_power()
 	foreach ( display in displays )
 	{
 		display Show();
+	}
+}
+
+function batcave2099_pool_lights()
+{
+	level flag::wait_till( "power_on" );
+
+	lights = GetEntArray( "batcave_pool_rim", "targetname" );
+	foreach ( light in lights )
+	{
+		light MoveTo( ( light.origin[0], light.origin[1], -70 ), 0.35, 0.05, 0.1 );
+	}
+
+	level clientfield::set( "batcave_pool_lights", 1 );
+}
+
+function batcave2099_tunnel_lights()
+{
+	// Test pass: on from round start. Gate on power_on after the look is accepted.
+	level waittill( "connected", player );
+	wait 1;
+
+	lights = GetEntArray( "batcave_tunnel_led", "targetname" );
+	foreach ( light in lights )
+	{
+		light thread batcave2099_tunnel_light_wake();
+	}
+
+	level clientfield::set( "batcave_tunnel_lights", 1 );
+}
+
+function batcave2099_tunnel_light_wake()
+{
+	origin = self.origin;
+	self MoveTo( origin + ( 0, 0, 1 ), 0.05 );
+	self waittill( "movedone" );
+	self MoveTo( origin, 0.05 );
+}
+
+function batcave2099_flashlight()
+{
+	for ( ;; )
+	{
+		level waittill( "connected", player );
+		player thread batcave2099_flashlight_watch();
+	}
+}
+
+function batcave2099_flashlight_watch()
+{
+	self endon( "disconnect" );
+	self.batcave_flashlight_on = 0;
+	last_press = 0;
+
+	for ( ;; )
+	{
+		if ( self UseButtonPressed() )
+		{
+			now = GetTime();
+			if ( last_press > 0 && ( now - last_press ) <= 350 )
+			{
+				if ( self.batcave_flashlight_on )
+				{
+					self.batcave_flashlight_on = 0;
+				}
+				else
+				{
+					self.batcave_flashlight_on = 1;
+				}
+				self clientfield::set( "batcave_flashlight", self.batcave_flashlight_on );
+				last_press = 0;
+			}
+			else
+			{
+				last_press = now;
+			}
+
+			while ( self UseButtonPressed() )
+			{
+				wait 0.05;
+			}
+		}
+		wait 0.05;
 	}
 }
 

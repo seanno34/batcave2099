@@ -112,6 +112,10 @@ fx,zombie/fx_muz_md_rifle_3p_ugw_zmb
 fx,weapon/fx_ai_human_tracer_fire_single
 fx,zombie/fx_fire_torso_zmb
 fx,zm_batcave2099/fx_zm_batcave2099_restore_flash
+fx,zm_batcave2099/fx_zm_batcave2099_pool_light
+fx,zm_batcave2099/fx_zm_batcave2099_pool_rim
+fx,zm_batcave2099/fx_zm_batcave2099_flashlight
+fx,zm_batcave2099/fx_zm_batcave2099_tunnel_led
 fx,dlc0/factory/fx_teleporter_elec_strike_os
 fx,electric/fx_elec_sparks_burst_xsm_omni_blue_os
 fx,fog/fx_fog_ground_hvy_200x200
