@@ -80,11 +80,14 @@ function main()
 	level thread batcave2099_station_power();
 	level thread batcave2099_pool_lights();
 	level thread batcave2099_tunnel_lights();
+	level thread batcave2099_power_lights();
+	level thread batcave2099_cave_beam();
 	level thread batcave2099_flashlight();
 	level thread batcave2099_wunderfizz();
 	level thread batcave2099_upgraded_hands();
 	level.batcave_vehicle_power_on = false;
 	level thread batcave2099_batmobile_reveal();
+	level thread batcave2099_platform_lights();
 	level thread batcave2099_love_note();
 	level thread batcave2099_batmobile_beam();
 	level thread batcave2099_batmobile_restore();
@@ -687,9 +690,8 @@ function batcave2099_pool_lights()
 
 function batcave2099_tunnel_lights()
 {
-	// Test pass: on from round start. Gate on power_on after the look is accepted.
-	level waittill( "connected", player );
-	wait 1;
+	level flag::wait_till( "power_on" );
+	level util::set_lighting_state( 0 );
 
 	lights = GetEntArray( "batcave_tunnel_led", "targetname" );
 	foreach ( light in lights )
@@ -698,6 +700,35 @@ function batcave2099_tunnel_lights()
 	}
 
 	level clientfield::set( "batcave_tunnel_lights", 1 );
+}
+
+function batcave2099_cave_beam()
+{
+	HideMiscModels( "batcave_cave_beam" );
+
+	lights = GetEntArray( "batcave_cave_beam", "targetname" );
+	foreach ( light in lights )
+	{
+		if ( isdefined( light.classname ) && light.classname == "light" )
+		{
+			light.batcave_beam_origin = light.origin;
+			light.origin = light.origin + ( 0, 0, -20000 );
+		}
+	}
+
+	level flag::wait_till( "power_on" );
+	level util::set_lighting_state( 0 );
+
+	ShowMiscModels( "batcave_cave_beam" );
+
+	lights = GetEntArray( "batcave_cave_beam", "targetname" );
+	foreach ( light in lights )
+	{
+		if ( isdefined( light.classname ) && light.classname == "light" && isdefined( light.batcave_beam_origin ) )
+		{
+			light.origin = light.batcave_beam_origin;
+		}
+	}
 }
 
 function batcave2099_tunnel_light_wake()
@@ -1029,6 +1060,98 @@ function batcave2099_fog()
 		setVolFog( 800, 2400, 900, 0, 23, 31, 28, 0.18, 16, 40, 46, 0, 1, 0, 0, 90, 0, 0.22 );
 		wait 1;
 	}
+
+	level.batcave_drive_fog_on = false;
+	level.batcave_drive_fog_key = "";
+	for ( ;; )
+	{
+		on_drive = false;
+		deepest = undefined;
+		players = GetPlayers();
+		foreach ( player in players )
+		{
+			if ( !isdefined( player ) || player.sessionstate != "playing" )
+			{
+				continue;
+			}
+
+			progress = batcave2099_batdrive_progress( player );
+			if ( isdefined( progress ) )
+			{
+				on_drive = true;
+				if ( !isdefined( deepest ) || progress > deepest )
+				{
+					deepest = progress;
+				}
+			}
+		}
+
+		if ( on_drive )
+		{
+			batcave2099_set_batdrive_fog( deepest );
+			level.batcave_drive_fog_on = true;
+		}
+		else if ( level.batcave_drive_fog_on )
+		{
+			setVolFog( 800, 2400, 900, 0, 23, 31, 28, 0.6, 16, 40, 46, 0, 1, 0, 0, 90, 0, 0.22 );
+			level.batcave_drive_fog_on = false;
+			level.batcave_drive_fog_key = "";
+		}
+
+		wait 0.2;
+	}
+}
+
+function batcave2099_batdrive_progress( player )
+{
+	origin = player.origin;
+	if ( origin[2] < 20 || origin[2] > 800 )
+	{
+		return undefined;
+	}
+
+	dx = origin[0] - 2346.55;
+	dy = origin[1] - 3932.53;
+	progress = ( dx * 0.69357 ) + ( dy * 0.72039 );
+	lateral = ( dx * -0.72039 ) + ( dy * 0.69357 );
+	if ( progress < -180 || progress > 9960 )
+	{
+		return undefined;
+	}
+	if ( abs( lateral ) > 540 )
+	{
+		return undefined;
+	}
+
+	return progress;
+}
+
+function batcave2099_set_batdrive_fog( progress )
+{
+	fog_start = 2440;
+	if ( progress < fog_start )
+	{
+		start_dist = fog_start - progress;
+		if ( start_dist < 120 )
+		{
+			start_dist = 120;
+		}
+		half_dist = start_dist + 900;
+	}
+	else
+	{
+		start_dist = 80;
+		half_dist = 420;
+	}
+
+	fog_key = start_dist + " " + half_dist;
+	if ( isdefined( level.batcave_drive_fog_key ) && level.batcave_drive_fog_key == fog_key )
+	{
+		return;
+	}
+
+	level.batcave_drive_fog_key = fog_key;
+	setVolFog( start_dist, half_dist, 900, 0, 8, 8, 10, 0.45, 6, 6, 8, 0, 1, 0, 0, 90, 0, 1 );
 }
 
 function batcave2099_batmobile_reveal()
@@ -1112,6 +1235,59 @@ function batcave2099_batmobile_beam()
 	}
 	shaft Hide();
 	shaft NotSolid();
+}
+
+function batcave2099_power_lights()
+{
+	lights = [];
+	for ( i = 0; i < 40; i++ )
+	{
+		lights = GetEntArray( "batcave_power_light", "targetname" );
+		if ( lights.size > 0 )
+		{
+			break;
+		}
+		wait 0.1;
+	}
+
+	foreach ( light in lights )
+	{
+		light.batcave_power_origin = light.origin;
+		light.origin = light.origin + ( 0, 0, -20000 );
+	}
+
+	level flag::wait_till( "power_on" );
+
+	foreach ( light in lights )
+	{
+		if ( isdefined( light.batcave_power_origin ) )
+		{
+			light.origin = light.batcave_power_origin;
+		}
+	}
+
+	exploder::exploder( "batcave_power_lgts" );
+}
+
+function batcave2099_platform_lights()
+{
+	lights = [];
+	for ( i = 0; i < 40; i++ )
+	{
+		lights = GetEntArray( "batcave_platform_light", "targetname" );
+		if ( lights.size > 0 )
+		{
+			break;
+		}
+		wait 0.1;
+	}
+
+	while ( !level.batcave_vehicle_power_on )
+	{
+		wait 0.2;
+	}
+
+	exploder::exploder( "batcave_platform_lgts" );
 }
 
 function batcave2099_vehicle_power_trigger()

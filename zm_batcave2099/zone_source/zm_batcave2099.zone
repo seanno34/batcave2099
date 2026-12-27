@@ -5,6 +5,8 @@ xmodel,skybox_default_night
 material,luts_t7_default
 fog,zm_batcave2099
 fog,zm_batcave2099_cave
+fog,zm_batcave2099_batdrive
+fog,zm_batcave2099_batdrive_deep
 fx,water/fx_water_fall_sector
 fx,water/fx_water_splash_xxlg
 fx,water/fx_water_sheet_line_100

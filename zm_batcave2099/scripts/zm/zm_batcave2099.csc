@@ -26,13 +26,6 @@ function main()
 {
 	zm_weapons::load_weapon_spec_from_table( "gamedata/weapons/zm/zm_batcave2099_weapons.csv", 1 );
 	zm_usermap::main();
-	callback::on_localclient_connect( &batcave2099_tunnel_lights_connect );
-
-	players = GetLocalPlayers();
-	for ( i = 0; i < players.size; i++ )
-	{
-		batcave2099_tunnel_lights_connect( i );
-	}
 }
 
 function batcave2099_restore_flash( localClientNum, oldVal, newVal, bNewEnt, bInitialSnap, fieldName, bWasTimeJump )
@@ -110,17 +103,6 @@ function batcave2099_pool_lights_on( localClientNum, oldVal, newVal, bNewEnt, bI
 		up = AnglesToUp( ( 72, yaws[r], 0 ) );
 		PlayFX( localClientNum, "zm_batcave2099/fx_zm_batcave2099_pool_rim", rims[r], forward, up );
 	}
-}
-
-function batcave2099_tunnel_lights_connect( localClientNum )
-{
-	level thread batcave2099_tunnel_lights_delayed( localClientNum );
-}
-
-function batcave2099_tunnel_lights_delayed( localClientNum )
-{
-	wait 1.5;
-	batcave2099_tunnel_lights_on( localClientNum, 0, 1, 0, 0, "", 0 );
 }
 
 function batcave2099_tunnel_lights_on( localClientNum, oldVal, newVal, bNewEnt, bInitialSnap, fieldName, bWasTimeJump )
