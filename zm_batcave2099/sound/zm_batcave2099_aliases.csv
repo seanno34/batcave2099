@@ -31,6 +31,7 @@ batcave_engine_start,,,zm_batcave2099\batcave_engine_start.wav,,,UIN_MOD,,,,,BUS
 batcave_engine_idle,,,zm_batcave2099\batcave_engine_idle.wav,,,UIN_MOD,,,,,BUS_FX,,,,,,92,92,80,2200,2600,,,,,,,,,,,,,,,,3d,,,LOOPING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 batcave_rubble_crash,,,zm_batcave2099\rubble_crash.wav,,,UIN_MOD,,,,,BUS_FX,,,,,,100,100,120,2400,2800,,,,,,,,,,,,,,,,3d,,,NONLOOPING,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 batcave_sliding_door_open,,,zm_batcave2099\open_sliding_door.wav,,,UIN_MOD,,,,,BUS_FX,,,,,,92,92,80,1600,1900,,,,,,,,,,,,,,,,3d,,,NONLOOPING,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+batcave_armored_door_open,,,zm_batcave2099\armored_door_slide.wav,,,UIN_MOD,,,,,BUS_FX,,,,,,100,100,80,2200,2600,,,,,,,,,,,,,,,,3d,,,NONLOOPING,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 batcave_restore_impact,,,zm_batcave2099\batcave_restore_impact.wav,,,UIN_MOD,,,,,BUS_FX,,,,,,100,100,80,2200,2600,,,,,,,,,,,,,,,,3d,,,NONLOOPING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 im_batman,,,zm_batcave2099\im_batman.wav,,,UIN_MOD,,,,,BUS_FX,,,,,,100,100,80,2200,2600,,,,,,,,,,,,,,,,3d,,,NONLOOPING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 batcave_part_found,,,zm_batcave2099\ive_been_looking_for_these.wav,,,UIN_MOD,,,,,BUS_FX,,,,,,100,100,0,10000,10200,,,,,,,,,,,,,,,,2d,,,NONLOOPING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

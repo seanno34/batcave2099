@@ -20971,16 +20971,6 @@ guid "{9B0C29AC-01CB-11F2-A216-CC6146F8981A}"
  ( 2425.25 4621 108.5 ) ( 2019.75 4129 108.5 ) ( 2019.75 4129 92.5 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 12642.318 16384 2209.5725 -1.5 0 0
  ( 8826.25 11239.25 108.5 ) ( 9012.5 11085.5 108.5 ) ( 8826.25 11239.25 92.5 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 12642.302 -16384 -12178.375 1.5 180 0
 }
-// brush 1536
-{
- guid "{E47B054C-01CD-11F2-A216-CC6146F8981A}"
- ( 6986 9302 92 ) ( 6204 9302 92 ) ( 6204 8606 92 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 16384 16384 832 -908 0 0
- ( 6204 8606 682 ) ( 6204 9302 682 ) ( 6986 9302 682 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 16384 16384 832 -908 0 0
- ( 6204 8606 682 ) ( 6986 8606 682 ) ( 6986 8606 92 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 16384 16384 832 0 0 0
- ( 6986 8606 682 ) ( 6986 9302 682 ) ( 6986 9302 92 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 16384 16384 908 0 0 0
- ( 6986 9302 682 ) ( 6204 9302 682 ) ( 6204 9302 92 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 16384 16384 832 0 0 0
- ( 6204 9302 682 ) ( 6204 8606 682 ) ( 6204 8606 92 ) infinite_blackness 0.5 0.5 0 0 0 0 lightmap_gray 16384 16384 908 0 0 0
-}
 }
 // entity 1
 {
@@ -36169,11 +36159,11 @@ guid "{C2099D71-0001-4000-8000-000000000970}"
 {
  guid "{C2099D71-0001-4000-8000-000000001970}"
  ( 1355 1644 109 ) ( 1435 1644 109 ) ( 1435 1656 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1355 1656 240 ) ( 1435 1656 240 ) ( 1435 1644 240 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1355 1644 240 ) ( 1435 1644 240 ) ( 1435 1644 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1435 1656 240 ) ( 1355 1656 240 ) ( 1355 1656 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1435 1644 240 ) ( 1435 1656 240 ) ( 1435 1656 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 1355 1656 240 ) ( 1355 1644 240 ) ( 1355 1644 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1355 1656 269 ) ( 1435 1656 269 ) ( 1435 1644 269 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1355 1644 269 ) ( 1435 1644 269 ) ( 1435 1644 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1435 1656 269 ) ( 1355 1656 269 ) ( 1355 1656 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1435 1644 269 ) ( 1435 1656 269 ) ( 1435 1656 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1355 1656 269 ) ( 1355 1644 269 ) ( 1355 1644 109 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 // entity 967
@@ -36218,24 +36208,171 @@ guid "{C2099D71-0001-4000-8000-000000000972}"
 }
 // entity 969
 {
-guid "{C2099D71-0001-4000-8000-000000000973}"
-"classname" "script_model"
+guid "{C2099F10-0001-4000-8000-000000000016}"
+"classname" "script_brushmodel"
 "DYNAMICPATH" "1"
-"model" "p7_zm_der_door_buy_std_onepiece"
-"origin" "1395 1650 109"
-"script_sound" "batcave_sliding_door_open"
+"_color" "1 0 0"
+"script_sound" "batcave_armored_door_open"
 "script_string" "move"
+"script_transition_time" "2.8"
 "script_vector" "120 0 0"
 "targetname" "armory_door"
-"_color" "1 0 0"
-"client_server" "ServerSide"
 "lightingstate1" "1"
 "lightingstate2" "1"
 "lightingstate3" "1"
 "lightingstate4" "1"
-"modelscale" "1"
 "shadow_casting" "1"
 "spawnflags" "1"
+// brush 0
+{
+ guid "{C2099F10-0001-4000-8000-000000000001}"
+ ( 1356 1645 110 ) ( 1434 1645 110 ) ( 1434 1655 110 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1356 1655 268 ) ( 1434 1655 268 ) ( 1434 1645 268 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1356 1645 268 ) ( 1434 1645 268 ) ( 1434 1645 110 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1434 1655 268 ) ( 1356 1655 268 ) ( 1356 1655 110 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1434 1645 268 ) ( 1434 1655 268 ) ( 1434 1655 110 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1356 1655 268 ) ( 1356 1645 268 ) ( 1356 1645 110 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 1
+{
+ guid "{C2099F10-0001-4000-8000-000000000002}"
+ ( 1358 1642 128 ) ( 1432 1642 128 ) ( 1432 1645 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 136 ) ( 1432 1645 136 ) ( 1432 1642 136 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1642 136 ) ( 1432 1642 136 ) ( 1432 1642 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1645 136 ) ( 1358 1645 136 ) ( 1358 1645 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1642 136 ) ( 1432 1645 136 ) ( 1432 1645 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 136 ) ( 1358 1642 136 ) ( 1358 1642 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 2
+{
+ guid "{C2099F10-0001-4000-8000-000000000003}"
+ ( 1358 1655 128 ) ( 1432 1655 128 ) ( 1432 1658 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 136 ) ( 1432 1658 136 ) ( 1432 1655 136 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1655 136 ) ( 1432 1655 136 ) ( 1432 1655 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1658 136 ) ( 1358 1658 136 ) ( 1358 1658 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1655 136 ) ( 1432 1658 136 ) ( 1432 1658 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 136 ) ( 1358 1655 136 ) ( 1358 1655 128 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 3
+{
+ guid "{C2099F10-0001-4000-8000-000000000004}"
+ ( 1358 1642 158 ) ( 1432 1642 158 ) ( 1432 1645 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 166 ) ( 1432 1645 166 ) ( 1432 1642 166 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1642 166 ) ( 1432 1642 166 ) ( 1432 1642 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1645 166 ) ( 1358 1645 166 ) ( 1358 1645 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1642 166 ) ( 1432 1645 166 ) ( 1432 1645 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 166 ) ( 1358 1642 166 ) ( 1358 1642 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 4
+{
+ guid "{C2099F10-0001-4000-8000-000000000005}"
+ ( 1358 1655 158 ) ( 1432 1655 158 ) ( 1432 1658 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 166 ) ( 1432 1658 166 ) ( 1432 1655 166 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1655 166 ) ( 1432 1655 166 ) ( 1432 1655 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1658 166 ) ( 1358 1658 166 ) ( 1358 1658 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1655 166 ) ( 1432 1658 166 ) ( 1432 1658 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 166 ) ( 1358 1655 166 ) ( 1358 1655 158 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 5
+{
+ guid "{C2099F10-0001-4000-8000-000000000006}"
+ ( 1358 1642 188 ) ( 1432 1642 188 ) ( 1432 1645 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 196 ) ( 1432 1645 196 ) ( 1432 1642 196 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1642 196 ) ( 1432 1642 196 ) ( 1432 1642 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1645 196 ) ( 1358 1645 196 ) ( 1358 1645 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1642 196 ) ( 1432 1645 196 ) ( 1432 1645 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 196 ) ( 1358 1642 196 ) ( 1358 1642 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 6
+{
+ guid "{C2099F10-0001-4000-8000-000000000007}"
+ ( 1358 1655 188 ) ( 1432 1655 188 ) ( 1432 1658 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 196 ) ( 1432 1658 196 ) ( 1432 1655 196 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1655 196 ) ( 1432 1655 196 ) ( 1432 1655 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1658 196 ) ( 1358 1658 196 ) ( 1358 1658 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1655 196 ) ( 1432 1658 196 ) ( 1432 1658 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 196 ) ( 1358 1655 196 ) ( 1358 1655 188 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 7
+{
+ guid "{C2099F10-0001-4000-8000-000000000008}"
+ ( 1358 1642 218 ) ( 1432 1642 218 ) ( 1432 1645 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 226 ) ( 1432 1645 226 ) ( 1432 1642 226 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1642 226 ) ( 1432 1642 226 ) ( 1432 1642 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1645 226 ) ( 1358 1645 226 ) ( 1358 1645 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1642 226 ) ( 1432 1645 226 ) ( 1432 1645 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 226 ) ( 1358 1642 226 ) ( 1358 1642 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 8
+{
+ guid "{C2099F10-0001-4000-8000-000000000009}"
+ ( 1358 1655 218 ) ( 1432 1655 218 ) ( 1432 1658 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 226 ) ( 1432 1658 226 ) ( 1432 1655 226 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1655 226 ) ( 1432 1655 226 ) ( 1432 1655 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1658 226 ) ( 1358 1658 226 ) ( 1358 1658 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1655 226 ) ( 1432 1658 226 ) ( 1432 1658 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 226 ) ( 1358 1655 226 ) ( 1358 1655 218 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 9
+{
+ guid "{C2099F10-0001-4000-8000-000000000010}"
+ ( 1358 1642 248 ) ( 1432 1642 248 ) ( 1432 1645 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 256 ) ( 1432 1645 256 ) ( 1432 1642 256 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1642 256 ) ( 1432 1642 256 ) ( 1432 1642 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1645 256 ) ( 1358 1645 256 ) ( 1358 1645 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1642 256 ) ( 1432 1645 256 ) ( 1432 1645 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1645 256 ) ( 1358 1642 256 ) ( 1358 1642 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 10
+{
+ guid "{C2099F10-0001-4000-8000-000000000011}"
+ ( 1358 1655 248 ) ( 1432 1655 248 ) ( 1432 1658 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 256 ) ( 1432 1658 256 ) ( 1432 1655 256 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1655 256 ) ( 1432 1655 256 ) ( 1432 1655 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1658 256 ) ( 1358 1658 256 ) ( 1358 1658 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1432 1655 256 ) ( 1432 1658 256 ) ( 1432 1658 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1358 1658 256 ) ( 1358 1655 256 ) ( 1358 1655 248 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 11
+{
+ guid "{C2099F10-0001-4000-8000-000000000012}"
+ ( 1362 1642 114 ) ( 1370 1642 114 ) ( 1370 1645 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1362 1645 264 ) ( 1370 1645 264 ) ( 1370 1642 264 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1362 1642 264 ) ( 1370 1642 264 ) ( 1370 1642 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1370 1645 264 ) ( 1362 1645 264 ) ( 1362 1645 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1370 1642 264 ) ( 1370 1645 264 ) ( 1370 1645 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1362 1645 264 ) ( 1362 1642 264 ) ( 1362 1642 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 12
+{
+ guid "{C2099F10-0001-4000-8000-000000000013}"
+ ( 1420 1642 114 ) ( 1428 1642 114 ) ( 1428 1645 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1420 1645 264 ) ( 1428 1645 264 ) ( 1428 1642 264 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1420 1642 264 ) ( 1428 1642 264 ) ( 1428 1642 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1428 1645 264 ) ( 1420 1645 264 ) ( 1420 1645 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1428 1642 264 ) ( 1428 1645 264 ) ( 1428 1645 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1420 1645 264 ) ( 1420 1642 264 ) ( 1420 1642 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 13
+{
+ guid "{C2099F10-0001-4000-8000-000000000014}"
+ ( 1362 1655 114 ) ( 1370 1655 114 ) ( 1370 1658 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1362 1658 264 ) ( 1370 1658 264 ) ( 1370 1655 264 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1362 1655 264 ) ( 1370 1655 264 ) ( 1370 1655 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1370 1658 264 ) ( 1362 1658 264 ) ( 1362 1658 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1370 1655 264 ) ( 1370 1658 264 ) ( 1370 1658 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1362 1658 264 ) ( 1362 1655 264 ) ( 1362 1655 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+// brush 14
+{
+ guid "{C2099F10-0001-4000-8000-000000000015}"
+ ( 1420 1655 114 ) ( 1428 1655 114 ) ( 1428 1658 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1420 1658 264 ) ( 1428 1658 264 ) ( 1428 1655 264 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1420 1655 264 ) ( 1428 1655 264 ) ( 1428 1655 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1428 1658 264 ) ( 1420 1658 264 ) ( 1420 1658 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1428 1655 264 ) ( 1428 1658 264 ) ( 1428 1658 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1420 1658 264 ) ( 1420 1655 264 ) ( 1420 1655 114 ) t7_metal_panel_x_brace 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
 }
 // entity 970
 {
@@ -60740,7 +60877,7 @@ guid "{C2099E20-0001-4000-8000-000000000024}"
 }
 // entity 1973
 {
-guid "{C2099E20-0001-4000-8000-000000000025}"
+guid "{E5EC6680-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "17.2 338.9 3.4"
 "model" "p7_sin_rock_park_08"
@@ -60770,7 +60907,7 @@ guid "{C2099E20-0001-4000-8000-000000000026}"
 }
 // entity 1975
 {
-guid "{C2099E20-0001-4000-8000-000000000027}"
+guid "{E5EC6681-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-12.6 103.5 -7.5"
 "model" "p7_sin_rock_park_08"
@@ -60800,7 +60937,7 @@ guid "{C2099E20-0001-4000-8000-000000000028}"
 }
 // entity 1977
 {
-guid "{C2099E20-0001-4000-8000-000000000029}"
+guid "{E5EC6682-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-7.5 90.7 -3.1"
 "model" "p7_sin_rock_park_08"
@@ -60830,7 +60967,7 @@ guid "{C2099E20-0001-4000-8000-000000000030}"
 }
 // entity 1979
 {
-guid "{C2099E20-0001-4000-8000-000000000031}"
+guid "{E5EC6683-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-11.4 290.2 -0.6"
 "model" "p7_sin_rock_park_08"
@@ -63035,7 +63172,7 @@ guid "{DB96607A-0172-11F2-A216-CC6146F8981A}"
 }
 // entity 2126
 {
-guid "{C2099E21-0001-4000-8000-000000000001}"
+guid "{E5EC6684-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "20.8 73.8 -1.3"
 "model" "p7_sin_rock_park_08"
@@ -63050,7 +63187,7 @@ guid "{C2099E21-0001-4000-8000-000000000001}"
 }
 // entity 2127
 {
-guid "{C2099E21-0001-4000-8000-000000000002}"
+guid "{E5EC6685-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "13.3 171.9 -9"
 "model" "p7_sin_rock_park_08"
@@ -63065,7 +63202,7 @@ guid "{C2099E21-0001-4000-8000-000000000002}"
 }
 // entity 2128
 {
-guid "{C2099E21-0001-4000-8000-000000000003}"
+guid "{E5EC6686-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-1.7 257.4 7.4"
 "model" "p7_sin_rock_park_08"
@@ -63080,7 +63217,7 @@ guid "{C2099E21-0001-4000-8000-000000000003}"
 }
 // entity 2129
 {
-guid "{C2099E21-0001-4000-8000-000000000004}"
+guid "{E5EC6687-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-2.9 162.7 9.7"
 "model" "p7_sin_rock_park_08"
@@ -63095,7 +63232,7 @@ guid "{C2099E21-0001-4000-8000-000000000004}"
 }
 // entity 2130
 {
-guid "{C2099E21-0001-4000-8000-000000000005}"
+guid "{E5EC6688-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-11.7 268.5 7.1"
 "model" "p7_sin_rock_park_08"
@@ -63110,7 +63247,7 @@ guid "{C2099E21-0001-4000-8000-000000000005}"
 }
 // entity 2131
 {
-guid "{C2099E21-0001-4000-8000-000000000006}"
+guid "{E5EC6689-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-16.7 116.7 -0.2"
 "model" "p7_sin_rock_park_08"
@@ -63125,7 +63262,7 @@ guid "{C2099E21-0001-4000-8000-000000000006}"
 }
 // entity 2132
 {
-guid "{C2099E21-0001-4000-8000-000000000007}"
+guid "{E5EC668A-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-11.4 74.5 7.1"
 "model" "p7_sin_rock_park_08"
@@ -63140,7 +63277,7 @@ guid "{C2099E21-0001-4000-8000-000000000007}"
 }
 // entity 2133
 {
-guid "{C2099E21-0001-4000-8000-000000000008}"
+guid "{E5EC668B-0286-11F2-A216-CC6146F8981A}"
 "classname" "misc_model"
 "angles" "-5.8 123.9 9.3"
 "model" "p7_sin_rock_park_08"
@@ -147956,13 +148093,12 @@ guid "{F9EE3BDF-01CA-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "63.9096 101.625 -1.43364"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "ver=2 don=0 doff=0 fin=0 fout=0 off=1 name=batcave_power_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "107"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_003"
 "origin" "1218 1944 310"
 "radius" "345"
@@ -147976,9 +148112,6 @@ guid "{F9EE3BDF-01CA-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
@@ -147994,13 +148127,12 @@ guid "{2794888D-01CB-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "67.4138 179.035 45.8578"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "ver=2 don=0 doff=0 fin=0 fout=0 off=1 name=batcave_power_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "85"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_004"
 "origin" "1804 2310 406"
 "radius" "345"
@@ -148014,9 +148146,6 @@ guid "{2794888D-01CB-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
@@ -148032,13 +148161,12 @@ guid "{4E39E6D2-01CB-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "67.4136 179.035 15.8577"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "ver=2 don=0 doff=0 fin=0 fout=0 off=1 name=batcave_power_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "92"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_005"
 "origin" "2062 2794 454"
 "radius" "345"
@@ -148052,9 +148180,6 @@ guid "{4E39E6D2-01CB-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
@@ -148070,13 +148195,12 @@ guid "{6100A8AE-01CB-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "67.4136 179.035 -39.1428"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "ver=2 don=0 doff=0 fin=0 fout=0 off=1 name=batcave_power_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "114"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_006"
 "origin" "2686 3986 388"
 "radius" "345"
@@ -148090,9 +148214,6 @@ guid "{6100A8AE-01CB-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
@@ -148108,13 +148229,12 @@ guid "{7490E9C3-01CB-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "59.5377 37.2067 168.051"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "ver=2 don=0 doff=0 fin=0 fout=0 off=1 name=batcave_power_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "99"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_007"
 "origin" "2386 4166 472"
 "radius" "345"
@@ -148128,9 +148248,6 @@ guid "{7490E9C3-01CB-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
@@ -148146,13 +148263,12 @@ guid "{9B0C29B3-01CB-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "58.5676 247.629 6.2021"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "ver=2 don=0 doff=0 fin=0 fout=0 off=1 name=batcave_power_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "112"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_008"
 "origin" "2216 4306 390"
 "radius" "345"
@@ -148166,13 +148282,184 @@ guid "{9B0C29B3-01CB-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
 "shadowmapScale" "1"
 "volumetricSampleCount" "8"
 "spawnflags" "68"
+}
+// entity 7773
+{
+guid "{C2099E21-0001-4000-8000-000000000001}"
+"classname" "script_brushmodel"
+"DYNAMICPATH" "1"
+"script_noteworthy" "clip"
+"targetname" "west_tunnel_door"
+"_color" "0 0.5 0.8"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"shadow_casting" "1"
+"spawnflags" "1"
+// brush 0
+{
+ guid "{C2099E21-0001-4000-8000-000000001001}"
+ ( 1584.468 2130.801 0 ) ( 1691.842 2200.4771 0 ) ( 1683.132 2213.8989 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1575.7581 2144.2229 150 ) ( 1683.132 2213.8989 150 ) ( 1691.842 2200.4771 150 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1584.468 2130.801 150 ) ( 1691.842 2200.4771 150 ) ( 1691.842 2200.4771 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1683.132 2213.8989 150 ) ( 1575.7581 2144.2229 150 ) ( 1575.7581 2144.2229 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1691.842 2200.4771 150 ) ( 1683.132 2213.8989 150 ) ( 1683.132 2213.8989 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1575.7581 2144.2229 150 ) ( 1584.468 2130.801 150 ) ( 1584.468 2130.801 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// entity 7774
+{
+guid "{C2099E21-0001-4000-8000-000000000002}"
+"classname" "trigger_use"
+"target" "west_tunnel_door"
+"targetname" "zombie_door"
+"zombie_cost" "1500"
+"_color" "0.3 0.5 0.8"
+"cursorhint" "HINT_ACTIVATE"
+// brush 0
+{
+ guid "{C2099E21-0001-4000-8000-000000001002}"
+ ( 1540 2060 16 ) ( 1720 2060 16 ) ( 1720 2160 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1540 2160 130 ) ( 1720 2160 130 ) ( 1720 2060 130 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1540 2060 130 ) ( 1720 2060 130 ) ( 1720 2060 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1720 2160 130 ) ( 1540 2160 130 ) ( 1540 2160 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1720 2060 130 ) ( 1720 2160 130 ) ( 1720 2160 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1540 2160 130 ) ( 1540 2060 130 ) ( 1540 2060 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// entity 7775
+{
+guid "{C2099E21-0001-4000-8000-000000000003}"
+"classname" "trigger_use"
+"target" "west_tunnel_door"
+"targetname" "zombie_door"
+"zombie_cost" "1500"
+"_color" "0.3 0.5 0.8"
+"cursorhint" "HINT_ACTIVATE"
+// brush 0
+{
+ guid "{C2099E21-0001-4000-8000-000000001003}"
+ ( 1480 2200 -48 ) ( 1680 2200 -48 ) ( 1680 2340 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1480 2340 70 ) ( 1680 2340 70 ) ( 1680 2200 70 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1480 2200 70 ) ( 1680 2200 70 ) ( 1680 2200 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1680 2340 70 ) ( 1480 2340 70 ) ( 1480 2340 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1680 2200 70 ) ( 1680 2340 70 ) ( 1680 2340 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1480 2340 70 ) ( 1480 2200 70 ) ( 1480 2200 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// entity 7776
+{
+guid "{C2099E21-0001-4000-8000-000000000004}"
+"classname" "script_model"
+"DYNAMICPATH" "1"
+"angles" "0 32.98 0"
+"model" "p7_zm_der_door_buy_std_onepiece"
+"origin" "1633.8 2172.35 16"
+"script_sound" "batcave_sliding_door_open"
+"script_string" "move"
+"script_vector" "107.4 69.7 0"
+"targetname" "west_tunnel_door"
+"_color" "1 0 0"
+"client_server" "ServerSide"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"shadow_casting" "1"
+"spawnflags" "1"
+}
+// entity 7777
+{
+guid "{C2099E21-0001-4000-8000-000000000005}"
+"classname" "script_brushmodel"
+"DYNAMICPATH" "1"
+"script_noteworthy" "clip"
+"targetname" "west_tunnel_door"
+"_color" "0 0.5 0.8"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"shadow_casting" "1"
+"spawnflags" "1"
+// brush 0
+{
+ guid "{C2099E21-0001-4000-8000-000000001004}"
+ ( 1760.662 2921.8521 0 ) ( 1670.152 3012.3621 0 ) ( 1658.838 3001.0481 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1749.348 2910.5381 150 ) ( 1658.838 3001.0481 150 ) ( 1670.152 3012.3621 150 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1760.662 2921.8521 150 ) ( 1670.152 3012.3621 150 ) ( 1670.152 3012.3621 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1658.838 3001.0481 150 ) ( 1749.348 2910.5381 150 ) ( 1749.348 2910.5381 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1670.152 3012.3621 150 ) ( 1658.838 3001.0481 150 ) ( 1658.838 3001.0481 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1749.348 2910.5381 150 ) ( 1760.662 2921.8521 150 ) ( 1760.662 2921.8521 0 ) clip 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// entity 7778
+{
+guid "{C2099E21-0001-4000-8000-000000000006}"
+"classname" "trigger_use"
+"target" "west_tunnel_door"
+"targetname" "zombie_door"
+"zombie_cost" "1500"
+"_color" "0.3 0.5 0.8"
+"cursorhint" "HINT_ACTIVATE"
+// brush 0
+{
+ guid "{C2099E21-0001-4000-8000-000000001005}"
+ ( 1620 3000 16 ) ( 1800 3000 16 ) ( 1800 3100 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1620 3100 130 ) ( 1800 3100 130 ) ( 1800 3000 130 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1620 3000 130 ) ( 1800 3000 130 ) ( 1800 3000 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1800 3100 130 ) ( 1620 3100 130 ) ( 1620 3100 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1800 3000 130 ) ( 1800 3100 130 ) ( 1800 3100 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1620 3100 130 ) ( 1620 3000 130 ) ( 1620 3000 16 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// entity 7779
+{
+guid "{C2099E21-0001-4000-8000-000000000007}"
+"classname" "trigger_use"
+"target" "west_tunnel_door"
+"targetname" "zombie_door"
+"zombie_cost" "1500"
+"_color" "0.3 0.5 0.8"
+"cursorhint" "HINT_ACTIVATE"
+// brush 0
+{
+ guid "{C2099E21-0001-4000-8000-000000001006}"
+ ( 1540 2780 -48 ) ( 1740 2780 -48 ) ( 1740 2920 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1540 2920 70 ) ( 1740 2920 70 ) ( 1740 2780 70 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1540 2780 70 ) ( 1740 2780 70 ) ( 1740 2780 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1740 2920 70 ) ( 1540 2920 70 ) ( 1540 2920 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1740 2780 70 ) ( 1740 2920 70 ) ( 1740 2920 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 1540 2920 70 ) ( 1540 2780 70 ) ( 1540 2780 -48 ) trigger 64 64 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+}
+}
+// entity 7780
+{
+guid "{C2099E21-0001-4000-8000-000000000008}"
+"classname" "script_model"
+"DYNAMICPATH" "1"
+"angles" "0 135 0"
+"model" "p7_zm_der_door_buy_std_onepiece"
+"origin" "1709.75 2961.45 16"
+"script_sound" "batcave_sliding_door_open"
+"script_string" "move"
+"script_vector" "-90.5 90.5 0"
+"targetname" "west_tunnel_door"
+"_color" "1 0 0"
+"client_server" "ServerSide"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"shadow_casting" "1"
+"spawnflags" "1"
 }

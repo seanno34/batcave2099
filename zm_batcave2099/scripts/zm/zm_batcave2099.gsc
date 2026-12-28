@@ -1033,8 +1033,12 @@ function batcave2099_debris_rock_sound()
 	for ( ;; )
 	{
 		level waittill( "junk purchased" );
+		wait 0.05;
 
-		PlaySoundAtPosition( "batcave_rubble_crash", ( -56, 1892, 48 ) );
+		if ( !GetEntArray( "waterfall_debris", "targetname" ).size )
+		{
+			PlaySoundAtPosition( "batcave_rubble_crash", ( -56, 1892, 48 ) );
+		}
 	}
 }
 
@@ -1256,17 +1260,48 @@ function batcave2099_power_lights()
 		light.origin = light.origin + ( 0, 0, -20000 );
 	}
 
+	trig = batcave2099_main_power_trigger();
+	if ( isdefined( trig ) )
+	{
+		trig waittill( "trigger" );
+	}
+
 	level flag::wait_till( "power_on" );
+	wait 0.2;
 
 	foreach ( light in lights )
 	{
 		if ( isdefined( light.batcave_power_origin ) )
 		{
-			light.origin = light.batcave_power_origin;
+			light MoveTo( light.batcave_power_origin, 0.05 );
 		}
 	}
+}
 
-	exploder::exploder( "batcave_power_lgts" );
+function batcave2099_main_power_trigger()
+{
+	target = ( 1157, 2801, 2 );
+	for ( i = 0; i < 40; i++ )
+	{
+		trigs = GetEntArray( "use_elec_switch", "targetname" );
+		best = undefined;
+		best_dist = 999999;
+		foreach ( trig in trigs )
+		{
+			dist = Distance( trig.origin, target );
+			if ( dist < best_dist )
+			{
+				best = trig;
+				best_dist = dist;
+			}
+		}
+		if ( isdefined( best ) && best_dist < 200 )
+		{
+			return best;
+		}
+		wait 0.1;
+	}
+	return undefined;
 }
 
 function batcave2099_platform_lights()
