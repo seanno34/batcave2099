@@ -29,7 +29,7 @@ function on_spawn(watcher, player)
 	{
 		retrievable_model = spawn("script_model", endpos);
 		stuck_model = "wpn_batarang_2099_projectile";
-		if ( isdefined( watcher.weapon ) && watcher.weapon.name == "knife_ballistic_upgraded_zm" )
+		if ( isdefined( watcher.weapon ) && isdefined( watcher.weapon.name ) && IsSubStr( watcher.weapon.name, "upgraded" ) )
 		{
 			stuck_model = "wpn_batarang_2099_up_projectile";
 		}

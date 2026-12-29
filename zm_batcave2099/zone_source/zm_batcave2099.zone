@@ -106,6 +106,10 @@ material,mc/mtl_zm_batcave2099_bat_turret
 xmodel,p7_zm_batcave2099_bat_turret
 material,mc/mtl_zm_batcave2099_love_note
 xmodel,p7_zm_batcave2099_love_note
+material,mc/mtl_zm_batcave2099_armory_door
+xmodel,p7_zm_batcave2099_armory_door
+material,mc/mtl_zm_batcave2099_bat_red_eyes
+xmodel,p7_zm_batcave2099_bat_red_eyes
 xmodel,p7_zm_der_door_buy_std_onepiece
 xmodel,p7_barricade_metal_gate_02
 xmodel,p7_sin_rock_park_08
@@ -120,6 +124,7 @@ fx,zm_batcave2099/fx_zm_batcave2099_flashlight
 fx,zm_batcave2099/fx_zm_batcave2099_tunnel_led
 fx,dlc0/factory/fx_teleporter_elec_strike_os
 fx,electric/fx_elec_sparks_burst_xsm_omni_blue_os
+fx,explosions/fx_exp_grenade_emp
 fx,fog/fx_fog_ground_hvy_200x200
 // BSP
 col_map,maps/zm/zm_batcave2099.d3dbsp
@@ -131,3 +136,26 @@ sound,zm_batcave2099
 scriptparsetree,scripts/zm/zm_batcave2099.gsc
 scriptparsetree,scripts/zm/zm_batcave2099.csc
 scriptparsetree,scripts/zm/_zm_weap_ballistic_knife.gsc
+
+// Joker zombie skins
+aitype,archetype_zm_batcave2099_zombie
+aitype,variant_zm_batcave2099_zombie
+aitype,spawner_zm_batcave2099_zombie
+character,c_zm_batcave2099_joker1
+character,c_zm_batcave2099_joker2
+character,c_zm_batcave2099_joker1_nohat
+character,c_zm_batcave2099_joker2_nohat
+xmodelalias,c_zm_batcave2099_joker_headalias
+xmodel,c_zm_batcave2099_joker_head1
+xmodel,c_zm_batcave2099_joker_head2
+xmodel,c_zm_batcave2099_joker_head3
+xmodel,c_zm_batcave2099_joker_body1
+xmodel,c_zm_batcave2099_joker_body2
+material,mc/mtl_bc2099_jokerzomb_head1
+material,mc/mtl_bc2099_jokerzomb_head1u
+material,mc/mtl_bc2099_jokerzomb_head2
+material,mc/mtl_bc2099_jokerzomb_head3
+material,mc/mtl_bc2099_jokerzomb_body1
+material,mc/mtl_bc2099_jokerzomb_body1_chest
+material,mc/mtl_bc2099_jokerzomb_body2
+material,mc/mtl_bc2099_jokerzomb_body2_skin
