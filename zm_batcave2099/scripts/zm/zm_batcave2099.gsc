@@ -5,11 +5,14 @@
 #using scripts\shared\flag_shared;
 #using scripts\shared\util_shared;
 
+#using scripts\shared\ai\zombie_utility;
 #using scripts\zm\zm_usermap;
+#using scripts\zm\_zm;
 #using scripts\zm\_zm_zonemgr;
 #using scripts\zm\_zm_weapons;
 #using scripts\zm\_zm_weap_ballistic_knife;
 #using scripts\zm\_zm_perk_widows_wine;
+#using scripts\zm\zm_batcave2099_electric_cherry;
 #using scripts\zm\_zm_perks;
 #using scripts\zm\_zm_score;
 #using scripts\zm\_zm_utility;
@@ -21,6 +24,7 @@
 #precache( "triggerstring", "ZOMBIE_RANDOM_PERK_BUY", "1500" );
 #precache( "triggerstring", "ZOMBIE_RANDOM_PERK_ELSEWHERE" );
 #precache( "triggerstring", "ZOMBIE_RANDOM_PERK_TOO_MANY", "13" );
+#precache( "triggerstring", "ZM_BATCAVE2099_ELECTRIC_CHERRY", "2000" );
 #precache( "triggerstring", "ZM_BATCAVE2099_PART" );
 #precache( "triggerstring", "ZM_BATCAVE2099_RESTORE" );
 #precache( "triggerstring", "ZM_BATCAVE2099_RESTORE_PARTS" );
@@ -29,6 +33,7 @@
 #precache( "triggerstring", "ZM_BATCAVE2099_CAR_READY" );
 #precache( "triggerstring", "ZM_BATCAVE2099_TRAP_ACTIVE" );
 #precache( "triggerstring", "ZM_BATCAVE2099_TRAP_WAIT" );
+#precache( "triggerstring", "ZM_BATCAVE2099_SECRET_BUY" );
 #precache( "model", "veh_zm_batcave2099_batmobile_up" );
 #precache( "model", "p7_crate_plastic_tech_01" );
 #precache( "model", "p7_zm_batcave2099_bat_turret" );
@@ -40,6 +45,8 @@
 #precache( "model", "wpn_batarang_2099_up_projectile" );
 #precache( "model", "p7_zm_batcave2099_love_note" );
 #precache( "model", "p7_zm_batcave2099_bat_red_eyes" );
+#precache( "model", "p7_zm_batcave2099_secret_wall" );
+#precache( "model", "p7_zm_batcave2099_trophy_stand" );
 #precache( "model", "fx_zm_batcave2099_beam" );
 #precache( "model", "c_zm_batcave2099_joker_body1" );
 #precache( "model", "c_zm_batcave2099_joker_body2" );
@@ -61,6 +68,7 @@ function autoexec batcave2099_clientfields()
 	clientfield::register( "world", "batcave_restore_flash", 1, 1, "int" );
 	clientfield::register( "world", "batcave_pool_lights", 1, 1, "int" );
 	clientfield::register( "world", "batcave_tunnel_lights", 1, 1, "int" );
+	clientfield::register( "world", "batcave_ledge_lights", 1, 1, "int" );
 	clientfield::register( "allplayers", "batcave_flashlight", 1, 1, "int" );
 }
 
@@ -103,9 +111,12 @@ function main()
 	level thread batcave2099_grapnel();
 	level thread batcave2099_batarang_pierce();
 	level thread batcave2099_batarang_spin();
+	level thread batcave2099_batarang_wall();
 	level thread batcave2099_batdrive_killzone();
 	level thread batcave2099_joker_skin_watch();
 	level thread batcave2099_armory_door_buy();
+	level thread batcave2099_secret_wall();
+	level thread batcave2099_secret_ledges();
 	level thread batcave2099_bat_hunt();
 	level thread batcave2099_pap_keep();
 }
@@ -323,7 +334,7 @@ function batcave2099_grapnel_fire()
 	start = self GetEye();
 	dir = AnglesToForward( self GetPlayerAngles() );
 	max_hits = 1;
-	range = 2500;
+	range = 1675;
 	if ( self batcave2099_grapnel_upgraded( weapon ) )
 	{
 		max_hits = 10;
@@ -355,6 +366,10 @@ function batcave2099_is_batarang( weapon )
 	{
 		return false;
 	}
+	if ( isdefined( weapon.name ) && IsSubStr( weapon.name, "grapnel_gun" ) )
+	{
+		return false;
+	}
 	if ( isdefined( weapon.isBallisticKnife ) && weapon.isBallisticKnife )
 	{
 		return true;
@@ -383,6 +398,196 @@ function batcave2099_is_batarang_upgraded( weapon )
 	}
 
 	return false;
+}
+
+function batcave2099_held_batarang()
+{
+	weapons = self GetWeaponsListPrimaries();
+	foreach ( weapon in weapons )
+	{
+		if ( batcave2099_is_batarang( weapon ) && self HasWeapon( weapon ) )
+		{
+			return weapon;
+		}
+	}
+
+	return undefined;
+}
+
+function batcave2099_strip_batarang()
+{
+	weapons = self GetWeaponsList( true );
+	foreach ( weapon in weapons )
+	{
+		if ( batcave2099_is_batarang( weapon ) )
+		{
+			self TakeWeapon( weapon );
+		}
+	}
+
+	plain = GetWeapon( "knife_ballistic" );
+	if ( isdefined( plain ) && plain != level.weaponNone && self HasWeapon( plain ) )
+	{
+		self TakeWeapon( plain );
+	}
+
+	upgraded = GetWeapon( "knife_ballistic_upgraded" );
+	if ( isdefined( upgraded ) && upgraded != level.weaponNone && self HasWeapon( upgraded ) )
+	{
+		self TakeWeapon( upgraded );
+	}
+}
+
+function batcave2099_batarang_slot_count()
+{
+	count = 0;
+	weapons = self GetWeaponsListPrimaries();
+	foreach ( weapon in weapons )
+	{
+		if ( zm_weapons::is_weapon_included( weapon ) || zm_weapons::is_weapon_upgraded( weapon ) )
+		{
+			count++;
+		}
+	}
+
+	return count;
+}
+
+function batcave2099_give_batarang( weapon )
+{
+	self batcave2099_strip_batarang();
+
+	limit = zm_utility::get_player_weapon_limit( self );
+	if ( self batcave2099_batarang_slot_count() >= limit )
+	{
+		current = self GetCurrentWeapon();
+		if ( isdefined( current ) && current != level.weaponNone && !zm_utility::is_offhand_weapon( current ) )
+		{
+			self TakeWeapon( current );
+		}
+	}
+
+	self GiveWeapon( weapon );
+	clip_size = 1;
+	if ( isdefined( weapon.clipSize ) && weapon.clipSize > 0 )
+	{
+		clip_size = weapon.clipSize;
+	}
+	stock = 4;
+	if ( isdefined( weapon.maxammo ) && weapon.maxammo > 0 )
+	{
+		stock = weapon.maxammo;
+	}
+	self SetWeaponAmmoClip( weapon, clip_size );
+	self SetWeaponAmmoStock( weapon, stock );
+	self SwitchToWeapon( weapon );
+	self GiveStartAmmo( weapon );
+}
+
+function batcave2099_batarang_wall()
+{
+	players = GetPlayers();
+	foreach ( player in players )
+	{
+		player thread batcave2099_batarang_wall_player();
+	}
+
+	for ( ;; )
+	{
+		level waittill( "connected", player );
+		player thread batcave2099_batarang_wall_player();
+	}
+}
+
+function batcave2099_batarang_wall_player()
+{
+	self endon( "disconnect" );
+
+	for ( ;; )
+	{
+		if ( !isdefined( self.check_override_wallbuy_purchase ) || self.check_override_wallbuy_purchase != &batcave2099_batarang_wall_purchase )
+		{
+			if ( isdefined( self.check_override_wallbuy_purchase ) )
+			{
+				self.batcave_prev_wallbuy = self.check_override_wallbuy_purchase;
+			}
+			self.check_override_wallbuy_purchase = &batcave2099_batarang_wall_purchase;
+		}
+		wait 0.25;
+	}
+}
+
+function batcave2099_batarang_wall_purchase( weapon, trigger )
+{
+	if ( !batcave2099_is_batarang( weapon ) )
+	{
+		if ( isdefined( self.batcave_prev_wallbuy ) )
+		{
+			return self [[ self.batcave_prev_wallbuy ]]( weapon, trigger );
+		}
+		return false;
+	}
+
+	held = self batcave2099_held_batarang();
+	if ( isdefined( held ) )
+	{
+		before = self GetWeaponAmmoClip( held ) + self GetWeaponAmmoStock( held );
+		capacity = 5;
+		if ( isdefined( held.maxammo ) && held.maxammo > 0 )
+		{
+			capacity = held.maxammo + 1;
+		}
+		if ( before >= capacity )
+		{
+			return true;
+		}
+
+		cost = zm_weapons::get_ammo_cost( weapon );
+		if ( batcave2099_is_batarang_upgraded( held ) )
+		{
+			cost = zm_weapons::get_upgraded_ammo_cost( weapon );
+		}
+		if ( !self zm_score::can_player_purchase( cost ) )
+		{
+			zm_utility::play_sound_on_ent( "no_purchase" );
+			return true;
+		}
+
+		self zm_score::minus_to_player_score( cost );
+		clip_size = 1;
+		if ( isdefined( held.clipSize ) && held.clipSize > 0 )
+		{
+			clip_size = held.clipSize;
+		}
+		stock = capacity - clip_size;
+		if ( stock < 0 )
+		{
+			stock = 0;
+		}
+		self SetWeaponAmmoClip( held, clip_size );
+		self SetWeaponAmmoStock( held, stock );
+		zm_utility::play_sound_on_ent( "purchase" );
+		return true;
+	}
+
+	cost = zm_weapons::get_weapon_cost( weapon );
+	if ( !self zm_score::can_player_purchase( cost ) )
+	{
+		zm_utility::play_sound_on_ent( "no_purchase" );
+		return true;
+	}
+
+	self zm_score::minus_to_player_score( cost );
+	self batcave2099_give_batarang( weapon );
+	if ( !isdefined( self batcave2099_held_batarang() ) && !self HasWeapon( weapon ) )
+	{
+		self zm_score::add_to_player_score( cost );
+		zm_utility::play_sound_on_ent( "no_purchase" );
+		return true;
+	}
+
+	zm_utility::play_sound_on_ent( "purchase" );
+	return true;
 }
 
 function batcave2099_batarang_pierce()
@@ -884,6 +1089,8 @@ function batcave2099_starting_points()
 		player.score = 50000;
 		player.pers["score"] = 50000;
 	}
+
+	level.zombie_vars["zombie_spawn_delay"] = zm::get_zombie_spawn_delay( 10 );
 }
 
 function batcave2099_station_power()
@@ -1248,6 +1455,8 @@ function batcave2099_add_weapons()
 
 function batcave2099_zone_init()
 {
+	batcave2099_assign_window_zones();
+
 	level flag::init( "always_on" );
 	level flag::set( "always_on" );
 
@@ -1676,7 +1885,7 @@ function batcave2099_batmobile_part()
 	trig TriggerIgnoreTeam();
 	trig SetCursorHint( "HINT_NOICON" );
 	trig UseTriggerRequireLookAt();
-	trig SetHintString( "Take parts!" );
+	trig SetHintString( "Hold for part" );
 
 	trig waittill( "trigger", player );
 	self Hide();
@@ -2837,6 +3046,388 @@ function batcave2099_hide_bats_hud()
 		if ( isdefined( player.batcave_bats_hud ) )
 		{
 			player.batcave_bats_hud.alpha = 0;
+		}
+	}
+}
+
+function batcave2099_pair_window_strings( risers, goals )
+{
+	pending = [];
+	foreach ( riser in risers )
+	{
+		if ( !isdefined( riser.script_string ) || riser.script_string == "find_flesh" )
+		{
+			continue;
+		}
+		pending[pending.size] = riser;
+	}
+
+	pair_index = 1;
+	unmatched = [];
+	for ( i = 0; i < pending.size; i++ )
+	{
+		riser = pending[i];
+		matched = undefined;
+		foreach ( goal in goals )
+		{
+			if ( isdefined( goal.batcave_window_paired ) )
+			{
+				continue;
+			}
+			if ( isdefined( goal.script_string ) && goal.script_string == riser.script_string )
+			{
+				matched = goal;
+				break;
+			}
+		}
+		if ( isdefined( matched ) )
+		{
+			name = "window_pair_" + pair_index;
+			riser.script_string = name;
+			matched.script_string = name;
+			matched.batcave_window_paired = 1;
+			pair_index++;
+		}
+		else
+		{
+			unmatched[unmatched.size] = riser;
+		}
+	}
+	pending = unmatched;
+
+	while ( pending.size > 0 )
+	{
+		best_riser = undefined;
+		best_goal = undefined;
+		best_dist = undefined;
+		best_pending = undefined;
+		for ( i = 0; i < pending.size; i++ )
+		{
+			riser = pending[i];
+			foreach ( goal in goals )
+			{
+				if ( isdefined( goal.batcave_window_paired ) )
+				{
+					continue;
+				}
+				dist = distancesquared( riser.origin, goal.origin );
+				if ( !isdefined( best_dist ) || dist < best_dist )
+				{
+					best_dist = dist;
+					best_riser = riser;
+					best_goal = goal;
+					best_pending = i;
+				}
+			}
+		}
+		if ( !isdefined( best_goal ) )
+		{
+			break;
+		}
+
+		name = "window_pair_" + pair_index;
+		best_riser.script_string = name;
+		best_goal.script_string = name;
+		best_goal.batcave_window_paired = 1;
+		pair_index++;
+
+		next = [];
+		for ( i = 0; i < pending.size; i++ )
+		{
+			if ( i != best_pending )
+			{
+				next[next.size] = pending[i];
+			}
+		}
+		pending = next;
+	}
+}
+
+function batcave2099_assign_window_zones()
+{
+	risers = struct::get_array( "riser_location", "script_noteworthy" );
+	goals = struct::get_array( "exterior_goal", "targetname" );
+	batcave2099_pair_window_strings( risers, goals );
+	zones = [];
+	zones[0] = "start_zone";
+	zones[1] = "west_zone";
+	zones[2] = "armory_zone";
+	zones[3] = "platform_zone";
+	zones[4] = "batdrive_zone";
+	zones[5] = "alcove_zone";
+	zones[6] = "tunnel_zone";
+	zones[7] = "trophy_zone";
+	zones[8] = "cavern_zone";
+
+	foreach ( riser in risers )
+	{
+		if ( !isdefined( riser.script_string ) || riser.script_string == "find_flesh" )
+		{
+			continue;
+		}
+
+		goal = undefined;
+		foreach ( candidate in goals )
+		{
+			if ( isdefined( candidate.script_string ) && candidate.script_string == riser.script_string )
+			{
+				goal = candidate;
+				break;
+			}
+		}
+		if ( !isdefined( goal ) )
+		{
+			continue;
+		}
+
+		player_side = goal.origin + ( anglestoforward( goal.angles ) * 80 );
+		zone = batcave2099_zone_at_point( player_side, zones );
+		if ( isdefined( zone ) )
+		{
+			riser.targetname = zone + "_spawners";
+		}
+	}
+}
+
+function batcave2099_zone_at_point( point, zones )
+{
+	probe = spawn( "script_origin", point );
+	found = undefined;
+	foreach ( zone in zones )
+	{
+		volumes = getentarray( zone, "targetname" );
+		foreach ( volume in volumes )
+		{
+			if ( isdefined( volume.classname ) && volume.classname == "info_volume" && probe istouching( volume ) )
+			{
+				found = zone;
+				break;
+			}
+		}
+		if ( isdefined( found ) )
+		{
+			break;
+		}
+	}
+	probe delete();
+	return found;
+}
+
+function batcave2099_secret_wall()
+{
+	chalk = GetEnt( "batcave_secret_chalk", "targetname" );
+	if ( isdefined( chalk ) )
+	{
+		chalk Hide();
+		chalk NotSolid();
+	}
+
+	wait 1;
+	level.batcave_secret_open = false;
+	level.func_override_wallbuy_prompt = &batcave2099_secret_grapnel_prompt;
+
+	door = GetEnt( "batcave_secret_door", "targetname" );
+	stand = GetEnt( "batcave_secret_stand", "targetname" );
+	panel = GetEnt( "batcave_secret_panel", "targetname" );
+	if ( !isdefined( door ) || !isdefined( stand ) || !isdefined( panel ) )
+	{
+		return;
+	}
+
+	door NotSolid();
+	stand NotSolid();
+	stand LinkTo( door );
+	level thread batcave2099_show_grapnel_wallmodel();
+
+	trig = Spawn( "trigger_radius_use", ( 2820, 2684, 292 ), 0, 64, 80 );
+	trig TriggerIgnoreTeam();
+	trig UseTriggerRequireLookAt();
+	trig SetCursorHint( "HINT_NOICON" );
+	trig SetHintString( &"ZM_BATCAVE2099_SECRET_BUY", 5000 );
+
+	for ( ;; )
+	{
+		trig waittill( "trigger", player );
+		if ( !isdefined( player ) || !isplayer( player ) )
+		{
+			continue;
+		}
+		if ( !player zm_score::can_player_purchase( 5000 ) )
+		{
+			player zm_utility::play_sound_on_ent( "no_purchase" );
+			continue;
+		}
+		player zm_score::minus_to_player_score( 5000 );
+		player zm_utility::play_sound_on_ent( "purchase" );
+		break;
+	}
+
+	trig Delete();
+	level.batcave_secret_bought = true;
+	level notify( "batcave_secret_bought" );
+	if ( isdefined( chalk ) )
+	{
+		chalk Hide();
+		chalk NotSolid();
+	}
+	panel PlaySound( "batcave_armored_door_open" );
+	panel MoveTo( panel.origin + ( 0, 80, 0 ), 2.8 );
+	door RotateYaw( 180, 2.8 );
+	panel waittill( "movedone" );
+	level.batcave_secret_open = true;
+}
+
+function batcave2099_secret_grapnel_prompt( player )
+{
+	if ( isdefined( self.stub ) && isdefined( self.stub.weapon ) && isdefined( self.stub.weapon.name ) && IsSubStr( self.stub.weapon.name, "grapnel_gun" ) )
+	{
+		if ( !isdefined( level.batcave_secret_open ) || !level.batcave_secret_open )
+		{
+			self SetHintString( "" );
+			return false;
+		}
+	}
+	return true;
+}
+
+function batcave2099_show_grapnel_wallmodel()
+{
+	while ( !isdefined( level._spawned_wallbuys ) )
+	{
+		wait 0.05;
+	}
+
+	for ( ;; )
+	{
+		foreach ( wallbuy in level._spawned_wallbuys )
+		{
+			if ( !isdefined( wallbuy.zombie_weapon_upgrade ) || !IsSubStr( wallbuy.zombie_weapon_upgrade, "grapnel_gun" ) )
+			{
+				continue;
+			}
+			if ( isdefined( wallbuy.trigger_stub ) )
+			{
+				wallbuy.trigger_stub.first_time_triggered = true;
+				if ( isdefined( wallbuy.trigger_stub.clientFieldName ) )
+				{
+					level clientfield::set( wallbuy.trigger_stub.clientFieldName, 1 );
+				}
+			}
+		}
+
+		models = GetEntArray( "script_model", "classname" );
+		foreach ( model in models )
+		{
+			if ( !isdefined( model.model ) )
+			{
+				continue;
+			}
+			if ( IsSubStr( model.model, "grapnel" ) && Distance( model.origin, ( 2850.5, 2684, 268 ) ) < 80 )
+			{
+				model Show();
+			}
+		}
+		wait 0.5;
+	}
+}
+
+function batcave2099_secret_ledges()
+{
+	level.batcave_secret_bought = false;
+
+	for ( i = 0; i < 40; i++ )
+	{
+		if ( isdefined( GetEnt( "batcave_ledge_east", "targetname" ) ) && GetEntArray( "batcave_pap_light", "targetname" ).size > 0 )
+		{
+			break;
+		}
+		wait 0.1;
+	}
+
+	batcave2099_retract_ledge( "batcave_ledge_east", ( 0, 390, 0 ) );
+	batcave2099_retract_ledge( "batcave_ledge_mide", ( 43.7, 120.1, 0 ) );
+	batcave2099_retract_ledge( "batcave_ledge_midw", ( 56.1, 154, 0 ) );
+	batcave2099_retract_ledge( "batcave_ledge_west", ( 73.8, 202.9, 0 ) );
+
+	batcave2099_store_lights( "batcave_pap_light" );
+	level thread batcave2099_secret_lights_stay_off();
+
+	while ( !isdefined( level.batcave_secret_bought ) || !level.batcave_secret_bought )
+	{
+		wait 0.1;
+	}
+
+	level clientfield::set( "batcave_ledge_lights", 1 );
+	batcave2099_show_lights( "batcave_pap_light" );
+	batcave2099_extend_ledge( "batcave_ledge_east" );
+	batcave2099_extend_ledge( "batcave_ledge_mide" );
+	batcave2099_extend_ledge( "batcave_ledge_midw" );
+	batcave2099_extend_ledge( "batcave_ledge_west" );
+}
+
+function batcave2099_retract_ledge( name, offset )
+{
+	ledge = GetEnt( name, "targetname" );
+	if ( !isdefined( ledge ) )
+	{
+		return;
+	}
+	ledge.batcave_extend_origin = ledge.origin;
+	ledge.origin = ledge.origin + offset;
+}
+
+function batcave2099_extend_ledge( name )
+{
+	ledge = GetEnt( name, "targetname" );
+	if ( !isdefined( ledge ) || !isdefined( ledge.batcave_extend_origin ) )
+	{
+		return;
+	}
+	ledge PlaySound( "batcave_armored_door_open" );
+	ledge MoveTo( ledge.batcave_extend_origin, 2.8, 0.4, 0.4 );
+}
+
+function batcave2099_secret_lights_stay_off()
+{
+	level flag::wait_till( "power_on" );
+	wait 0.35;
+	if ( isdefined( level.batcave_secret_bought ) && level.batcave_secret_bought )
+	{
+		return;
+	}
+	batcave2099_hide_lights( "batcave_pap_light" );
+}
+
+function batcave2099_store_lights( name )
+{
+	lights = GetEntArray( name, "targetname" );
+	foreach ( light in lights )
+	{
+		light.batcave_light_origin = light.origin;
+		light.origin = light.origin + ( 0, 0, -20000 );
+	}
+}
+
+function batcave2099_hide_lights( name )
+{
+	lights = GetEntArray( name, "targetname" );
+	foreach ( light in lights )
+	{
+		if ( isdefined( light.batcave_light_origin ) )
+		{
+			light.origin = light.batcave_light_origin + ( 0, 0, -20000 );
+		}
+	}
+}
+
+function batcave2099_show_lights( name )
+{
+	lights = GetEntArray( name, "targetname" );
+	foreach ( light in lights )
+	{
+		if ( isdefined( light.batcave_light_origin ) )
+		{
+			light.origin = light.batcave_light_origin;
 		}
 	}
 }

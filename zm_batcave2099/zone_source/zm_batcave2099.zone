@@ -48,9 +48,12 @@ xmodel,p7_zm_vending_sleight
 xmodel,p7_zm_vending_marathon
 xmodel,p7_zm_vending_ads
 xmodel,p7_zm_vending_three_gun
+xmodel,p7_zm_vending_nuke
 xmodel,p7_cai_ticket_kiosk_theatre
 material,mc/mtl_zm_batcave2099_batfizz
 xmodel,p7_zm_batcave2099_batfizz
+material,mc/mtl_zm_batcave2099_electric_bat_cherry
+xmodel,p7_zm_batcave2099_electric_bat_cherry
 xmodel,zm_collision_perks1
 fx,zombie/fx_perk_quick_revive_zmb
 fx,zombie/fx_perk_quick_revive_factory_zmb
@@ -67,6 +70,12 @@ fx,zombie/fx_perk_stamin_up_zmb
 fx,zombie/fx_perk_stamin_up_factory_zmb
 fx,zombie/fx_perk_daiquiri_factory_zmb
 fx,_t6/misc/fx_zombie_cola_dtap_on
+fx,dlc1/castle/fx_castle_electric_cherry_down
+fx,dlc1/castle/fx_castle_electric_cherry_trail
+fx,zombie/fx_tesla_shock_zmb
+fx,zombie/fx_tesla_shock_eyes_zmb
+fx,zombie/fx_bmode_shock_os_zod_zmb
+image,specialty_blue_electric_cherry_zombies
 fx,zombie/fx_perk_mule_kick_zmb
 fx,zombie/fx_perk_mule_kick_factory_zmb
 weapon,zombie_perk_bottle_revive
@@ -77,6 +86,7 @@ weapon,zombie_perk_bottle_sleight
 weapon,zombie_perk_bottle_marathon
 weapon,zombie_perk_bottle_deadshot
 weapon,zombie_perk_bottle_additionalprimaryweapon
+weapon,zombie_perk_bottle_cherry
 weapon,sticky_grenade_widows_wine_zm
 weapon,knife_widows_wine_zm
 weapon,bowie_knife_widows_wine_zm
@@ -108,6 +118,10 @@ material,mc/mtl_zm_batcave2099_love_note
 xmodel,p7_zm_batcave2099_love_note
 material,mc/mtl_zm_batcave2099_armory_door
 xmodel,p7_zm_batcave2099_armory_door
+material,mc/mtl_zm_batcave2099_secret_wall
+xmodel,p7_zm_batcave2099_secret_wall
+material,mc/mtl_zm_batcave2099_trophy_stand
+xmodel,p7_zm_batcave2099_trophy_stand
 material,mc/mtl_zm_batcave2099_bat_red_eyes
 xmodel,p7_zm_batcave2099_bat_red_eyes
 xmodel,p7_zm_der_door_buy_std_onepiece
@@ -136,6 +150,8 @@ sound,zm_batcave2099
 scriptparsetree,scripts/zm/zm_batcave2099.gsc
 scriptparsetree,scripts/zm/zm_batcave2099.csc
 scriptparsetree,scripts/zm/_zm_weap_ballistic_knife.gsc
+scriptparsetree,scripts/zm/zm_batcave2099_electric_cherry.gsc
+scriptparsetree,scripts/zm/zm_batcave2099_electric_cherry.csc
 
 // Joker zombie skins
 aitype,archetype_zm_batcave2099_zombie

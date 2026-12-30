@@ -198,7 +198,14 @@ function watch_use_trigger(trigger, model, callback, weapon, playersoundonuse, n
 
 function pick_up(weapon, model, trigger)
 {
-	if(self hasweapon(weapon))
+	if(!self hasweapon(weapon))
+	{
+		self GiveWeapon(weapon);
+		self SetWeaponAmmoClip(weapon, 1);
+		self SetWeaponAmmoStock(weapon, 0);
+		self SwitchToWeapon(weapon);
+	}
+	else
 	{
 		current_weapon = self getcurrentweapon();
 		if(current_weapon != weapon)
