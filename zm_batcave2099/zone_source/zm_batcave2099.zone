@@ -120,6 +120,8 @@ material,mc/mtl_zm_batcave2099_armory_door
 xmodel,p7_zm_batcave2099_armory_door
 material,mc/mtl_zm_batcave2099_secret_wall
 xmodel,p7_zm_batcave2099_secret_wall
+material,mc/mtl_zm_batcave2099_secret_door_model
+xmodel,p7_zm_batcave2099_secret_door
 material,mc/mtl_zm_batcave2099_trophy_stand
 xmodel,p7_zm_batcave2099_trophy_stand
 material,mc/mtl_zm_batcave2099_bat_red_eyes

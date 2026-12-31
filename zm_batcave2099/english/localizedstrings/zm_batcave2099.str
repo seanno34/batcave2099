@@ -38,10 +38,10 @@ LANG_ENGLISH        "The Batmobile trap is recharging"
 REFERENCE           GRAPNEL
 LANG_ENGLISH        "Grapnel Gun"
 
-REFERENCE           ZM_BATCAVE2099_SECRET_BUY
+REFERENCE           SECRET_BUY
 LANG_ENGLISH        "Hold ^3&&1^7 for ? [Cost: &&2]"
 
-REFERENCE           ZM_BATCAVE2099_ELECTRIC_CHERRY
+REFERENCE           ELECTRIC_CHERRY
 LANG_ENGLISH        "Hold ^3&&1^7 for Black Cherry [Cost: &&2]"
 
 ENDMARKER

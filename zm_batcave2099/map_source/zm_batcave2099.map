@@ -4,7 +4,7 @@ iwmap 4
 "The Map" flags expanded 
 // entity 0
 {
-guid "{D1A1ECDB-042C-11F2-A216-CC6146F8981A}"
+guid "{C12EE55C-0484-11F2-A216-CC6146F8981A}"
 "classname" "worldspawn"
 "fsi" "zm_batcave2099_cave"
 "lightingquality" "1024"
@@ -35411,7 +35411,7 @@ guid "{C2099D4E-0001-4000-8000-000000000001}"
 "classname" "misc_prefab"
 "angles" "0 41.693 0"
 "model" "_prefabs/zm/zm_core/vending_doubletap_struct.map"
-"origin" "920.736 3208.95 -139.5"
+"origin" "935.843 3191.99 -139.5"
 }
 // entity 891
 {
@@ -148700,19 +148700,18 @@ guid "{926A3568-01CA-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "51.7594 0 0"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "0 0 batcave_platform_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "93"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_001"
 "origin" "956 2862 344"
 "radius" "345"
 "stops" "2.99999976158142"
 "superellipse" "1 1 1 1"
-"targetname" "batcave_platform_light"
+"targetname" "batcave_power_light"
 "ENABLE_FALLOFF" "1"
 "bake_intensity_scale" "1"
 "client_server" "ClientSide"
@@ -148720,9 +148719,6 @@ guid "{926A3568-01CA-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
@@ -148738,19 +148734,18 @@ guid "{DF9D3EDB-01CA-11F2-A216-CC6146F8981A}"
 "PRIMARY_TYPE" "PRIMARY_SPOT"
 "_color" "1 0.78 0.56"
 "angles" "51.7594 360 10.0001"
-"exploderDisabled" "1"
-"exploderFade" "1"
-"exploder_count" "1"
-"exploder_index_0" "0 0 batcave_platform_lgts"
 "falloffdistance" "150"
 "fov_inner" "40"
 "fov_outer" "103"
+"lightingstate2" "0"
+"lightingstate3" "0"
+"lightingstate4" "0"
 "name" "light_002"
 "origin" "946 2348 334"
 "radius" "345"
 "stops" "2.99999976158142"
 "superellipse" "1 1 0.41 1"
-"targetname" "batcave_platform_light"
+"targetname" "batcave_power_light"
 "ENABLE_FALLOFF" "1"
 "bake_intensity_scale" "1"
 "client_server" "ClientSide"
@@ -148758,9 +148753,6 @@ guid "{DF9D3EDB-01CA-11F2-A216-CC6146F8981A}"
 "excludeDedicated" "Off"
 "far_edge" "0.949999988079071"
 "lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
 "penumbraRadius" "1.5"
 "roundness" "0.5"
 "shadowUpdate" "Never"
@@ -152605,7 +152597,7 @@ guid "{C2099F30-0001-4000-8000-000000000022}"
 guid "{C2099F40-0001-4000-8000-000000000201}"
 "classname" "script_brushmodel"
 "DYNAMICPATH" "1"
-"_color" "1 0 0"
+"_color" "1 1 1"
 "targetname" "batcave_secret_panel"
 "lightingstate1" "1"
 "lightingstate2" "1"
@@ -152616,15 +152608,33 @@ guid "{C2099F40-0001-4000-8000-000000000201}"
 // brush 0
 {
  guid "{C2099F40-0001-4000-8000-000000000101}"
- ( 2831.2 2644 382 ) ( 2838.8 2724 382 ) ( 2838.8 2644 382 ) t7_stone_granite_cracked_dark_smooth 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2831.2 2644 232.5 ) ( 2838.8 2644 232.5 ) ( 2838.8 2724 232.5 ) t7_stone_granite_cracked_dark_smooth 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2831.2 2644 232.5 ) ( 2831.2 2644 382 ) ( 2838.8 2644 382 ) t7_stone_granite_cracked_dark_smooth 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2831.2 2724 232.5 ) ( 2838.8 2724 382 ) ( 2831.2 2724 382 ) t7_stone_granite_cracked_dark_smooth 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2831.2 2644 232.5 ) ( 2831.2 2724 232.5 ) ( 2831.2 2724 382 ) t7_stone_granite_cracked_dark_smooth 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
- ( 2838.8 2644 232.5 ) ( 2838.8 2644 382 ) ( 2838.8 2724 382 ) t7_stone_granite_cracked_dark_smooth 128 128 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2831.2 2644 382 ) ( 2838.8 2724 382 ) ( 2838.8 2644 382 ) clip 80 149.5 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2831.2 2644 232.5 ) ( 2838.8 2644 232.5 ) ( 2838.8 2724 232.5 ) clip 80 149.5 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2831.2 2644 232.5 ) ( 2831.2 2644 382 ) ( 2838.8 2644 382 ) clip 8 149.5 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2831.2 2724 232.5 ) ( 2838.8 2724 382 ) ( 2831.2 2724 382 ) clip 8 149.5 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2831.2 2644 232.5 ) ( 2831.2 2724 232.5 ) ( 2831.2 2724 382 ) clip 80 149.5 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
+ ( 2838.8 2644 232.5 ) ( 2838.8 2644 382 ) ( 2838.8 2724 382 ) clip 80 149.5 0 0 0 0 lightmap_gray 16384 16384 0 0 0 0
 }
 }
 // entity 7603
+{
+guid "{21C6C6EC-047D-11F2-A216-CC6146F8981A}"
+"classname" "script_model"
+"DYNAMICPATH" "1"
+"_color" "1 1 1"
+"model" "p7_zm_batcave2099_secret_door"
+"origin" "2835 2684 232.5"
+"targetname" "batcave_secret_panel_model"
+"client_server" "ServerSide"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"shadow_casting" "1"
+"spawnflags" "1"
+}
+// entity 7604
 {
 guid "{C2099F40-0001-4000-8000-000000000202}"
 "classname" "script_brushmodel"
@@ -152658,7 +152668,7 @@ guid "{C2099F40-0001-4000-8000-000000000202}"
   }
  }
 }
-// entity 7604
+// entity 7605
 {
 guid "{C2099F40-0001-4000-8000-000000000203}"
 "classname" "script_model"
@@ -152677,7 +152687,7 @@ guid "{C2099F40-0001-4000-8000-000000000203}"
 "shadow_casting" "1"
 "spawnflags" "1"
 }
-// entity 7605
+// entity 7606
 {
 guid "{C2099F40-0001-4000-8000-000000000204}"
 "classname" "script_model"
@@ -152696,7 +152706,7 @@ guid "{C2099F40-0001-4000-8000-000000000204}"
 "shadow_casting" "1"
 "spawnflags" "1"
 }
-// entity 7606
+// entity 7607
 {
 guid "{C2099F40-0001-4000-8000-000000000205}"
 "classname" "script_struct"
@@ -152706,7 +152716,7 @@ guid "{C2099F40-0001-4000-8000-000000000205}"
 "targetname" "batcave_grapnel_wallmodel"
 "_color" "1 0 0"
 }
-// entity 7607
+// entity 7608
 {
 guid "{C2099F40-0001-4000-8000-000000000206}"
 "classname" "script_struct"
@@ -152717,15 +152727,20 @@ guid "{C2099F40-0001-4000-8000-000000000206}"
 "zombie_weapon_upgrade" "grapnel_gun"
 "_color" "1 0 0"
 }
-// entity 7608
+// entity 7609
 {
 guid "{C2099F40-0001-4000-8000-000000000207}"
 "classname" "light"
 "PRIMARY_NOSHADOWMAP" "0"
 "_color" "1 0.82 0.35"
+"exploderDisabled" "1"
+"exploderFade" "1"
+"exploder_count" "1"
+"exploder_index_0" "0 0 batcave_secret_lgts"
 "intensity" "1.4"
 "origin" "2870.5 2684 300"
 "radius" "75"
+"targetname" "batcave_secret_light"
 "ENABLE_FALLOFF" "1"
 "PRIMARY_TYPE" "PRIMARY_OMNI"
 "bake_intensity_scale" "1"
@@ -152749,7 +152764,7 @@ guid "{C2099F40-0001-4000-8000-000000000207}"
 "volumetricSampleCount" "8"
 "spawnflags" "66"
 }
-// entity 7609
+// entity 7610
 {
 guid "{C2099F50-0001-4000-8000-000000000001}"
 "classname" "script_brushmodel"
@@ -152773,7 +152788,7 @@ guid "{C2099F50-0001-4000-8000-000000000001}"
  ( 1950 4950 883.5 ) ( 1950 4842.5 883.5 ) ( 1950 4842.5 299.5 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16384 16384 -54.5 -453.5 0 0
 }
 }
-// entity 7610
+// entity 7611
 {
 guid "{C2099F50-0001-4000-8000-000000000002}"
 "classname" "script_brushmodel"
@@ -152789,15 +152804,15 @@ guid "{C2099F50-0001-4000-8000-000000000002}"
 // brush 0
 {
  guid "{64FA49C5-03F8-11F2-A216-CC6146F8981A}"
- ( 1536.9573 5405.8115 533.5 ) ( 1461.0544 5135.7778 533.5 ) ( 1564.5427 5106.6885 533.5 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16383.914 16383.842 3713.0447 5021.2534 74.299759 0
- ( 1541.4387 5113.1816 581 ) ( 1437.9491 5142.2725 581 ) ( 1513.8528 5412.3081 581 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16384.053 16384.119 3713.0295 4997.3345 74.299248 0
- ( 1564.5427 5106.6885 1117.5 ) ( 1640.4456 5376.7222 1117.5 ) ( 1640.4456 5376.7222 533.5 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 15772.664 16384 3540.885 -687.5 0 0
- ( 1640.4456 5376.7222 1117.5 ) ( 1536.9573 5405.8115 1117.5 ) ( 1536.9573 5405.8115 533.5 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 15772.573 -16384 -6354.6929 687.5 180 0
- ( 1536.9573 5405.8115 1117.5 ) ( 1461.0544 5135.7778 1117.5 ) ( 1461.0544 5135.7778 533.5 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 15772.664 16384 3569.9714 -687.5 0 0
- ( 1461.0544 5135.7778 1117.5 ) ( 1564.5427 5106.6885 1117.5 ) ( 1564.5427 5106.6885 533.5 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 15772.573 -16384 -6278.7939 687.5 180 0
+ ( 1658.1016 5326.7114 533.5 ) ( 1582.1987 5056.6777 533.5 ) ( 1685.687 5027.5884 533.5 ) t7_concrete_bare_dark_01_wet 128 128 121.14429 79.100098 0 0 lightmap_gray 16383.914 16383.842 3669.6787 5159.2808 74.299759 0
+ ( 1792.583 5034.0815 581 ) ( 1689.0934 5063.1724 581 ) ( 1764.9971 5333.208 581 ) t7_concrete_bare_dark_01_wet 128 128 251.14429 79.100098 0 0 lightmap_gray 16384.053 16384.119 3704.844 5260.5142 74.299248 0
+ ( 1815.687 5027.5884 1117.5 ) ( 1891.5898 5297.6221 1117.5 ) ( 1891.5898 5297.6221 533.5 ) t7_concrete_bare_dark_01_wet 128 128 -79.100098 0 0 0 lightmap_gray 15772.664 16384 3461.7849 -687.5 0 0
+ ( 1761.5898 5297.6221 1117.5 ) ( 1658.1016 5326.7114 1117.5 ) ( 1658.1016 5326.7114 533.5 ) t7_concrete_bare_dark_01_wet 128 128 121.14429 0 0 0 lightmap_gray 15772.573 -16384 -6475.8384 687.5 180 0
+ ( 1658.1016 5326.7114 1117.5 ) ( 1582.1987 5056.6777 1117.5 ) ( 1582.1987 5056.6777 533.5 ) t7_concrete_bare_dark_01_wet 128 128 -79.100098 0 0 0 lightmap_gray 15772.664 16384 3490.8718 -687.5 0 0
+ ( 1582.1987 5056.6777 1117.5 ) ( 1685.687 5027.5884 1117.5 ) ( 1685.687 5027.5884 533.5 ) t7_concrete_bare_dark_01_wet 128 128 121.14429 0 0 0 lightmap_gray 15772.573 -16384 -6399.9404 687.5 180 0
 }
 }
-// entity 7611
+// entity 7612
 {
 guid "{C2099F50-0001-4000-8000-000000000003}"
 "classname" "script_brushmodel"
@@ -152813,15 +152828,15 @@ guid "{C2099F50-0001-4000-8000-000000000003}"
 // brush 0
 {
  guid "{8ED3E994-03F8-11F2-A216-CC6146F8981A}"
- ( 899.95728 5412.3115 632 ) ( 824.05444 5142.2778 632 ) ( 927.54272 5113.1885 632 ) t7_concrete_bare_dark_01_wet 128 128 0 121 0 0 lightmap_gray 16383.914 16383.842 3546.9292 4406.2617 74.299759 0
+ ( 1062.9573 5412.3115 630 ) ( 987.05444 5142.2778 630 ) ( 1090.5427 5113.1885 630 ) t7_concrete_bare_dark_01_wet 128 128 163 121 0 0 lightmap_gray 16383.914 16383.842 3591.0374 4563.1802 74.299759 0
  ( 904.43872 5119.6816 679.5 ) ( 800.9491 5148.7725 679.5 ) ( 876.85278 5418.8081 679.5 ) t7_concrete_bare_dark_01_wet 128 128 0 121 0 0 lightmap_gray 16384.053 16384.119 3546.908 4382.3413 74.299248 0
- ( 927.54272 5113.1885 1216 ) ( 1003.4456 5383.2222 1216 ) ( 1003.4456 5383.2222 632 ) t7_concrete_bare_dark_01_wet 128 128 -121 0 0 0 lightmap_gray 15772.664 16384 3547.3894 -786 0 0
+ ( 1090.5427 5113.1885 1214 ) ( 1166.4456 5383.2222 1214 ) ( 1166.4456 5383.2222 630 ) t7_concrete_bare_dark_01_wet 128 128 -121 2 0 0 lightmap_gray 15772.664 16384 3547.3899 -784 0 0
  ( 1003.4456 5383.2222 1216 ) ( 899.95728 5412.3115 1216 ) ( 899.95728 5412.3115 632 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 15772.573 -16384 -5717.6978 786 180 0
- ( 899.95728 5412.3115 1216 ) ( 824.05444 5142.2778 1216 ) ( 824.05444 5142.2778 632 ) t7_concrete_bare_dark_01_wet 128 128 -121 0 0 0 lightmap_gray 15772.664 16384 3576.4717 -786 0 0
+ ( 899.95728 5412.3115 1216 ) ( 824.05444 5142.2778 1216 ) ( 824.05444 5142.2778 632 ) t7_concrete_bare_dark_01_wet 128 128 -121 0 0 0 lightmap_gray 15772.664 16384 3576.4719 -786 0 0
  ( 824.05444 5142.2778 1216 ) ( 927.54272 5113.1885 1216 ) ( 927.54272 5113.1885 632 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 15772.573 -16384 -5641.7983 786 -180 0
 }
 }
-// entity 7612
+// entity 7613
 {
 guid "{C2099F50-0001-4000-8000-000000000004}"
 "classname" "script_brushmodel"
@@ -152837,26 +152852,26 @@ guid "{C2099F50-0001-4000-8000-000000000004}"
 // brush 0
 {
  guid "{AA462CFF-03F8-11F2-A216-CC6146F8981A}"
- ( 41.490139 5359.2661 784.34894 ) ( 95.013245 5083.9165 784.34894 ) ( 200.53723 5104.4263 784.34894 ) t7_concrete_bare_weathered_01_dark 128 128 -170.23621 86.403809 0 0 lightmap_gray 16384.24 16383.832 3345.873 6067.7744 101 0
- ( 176.97919 5099.8457 831.84894 ) ( 71.453613 5079.3379 831.84894 ) ( 17.931118 5354.6855 831.84894 ) t7_concrete_bare_weathered_01_dark 128 128 -170.23621 86.403809 0 0 lightmap_gray 16384.135 16384.059 3345.9199 6043.8472 101 0
- ( 200.53723 5104.4263 1368.3491 ) ( 147.01373 5379.7759 1368.3491 ) ( 147.01373 5379.7759 784.34894 ) t7_concrete_bare_weathered_01_dark 128 128 -86.403809 -268.34872 0 0 lightmap_gray 16083.166 16384 3507.7959 -938.34875 0 0
- ( 147.01373 5379.7759 1368.3491 ) ( 41.490139 5359.2661 1368.3491 ) ( 41.490139 5359.2661 784.34894 ) t7_concrete_bare_weathered_01_dark 128 128 -170.23625 -268.34872 0 0 lightmap_gray 16082.774 -16384 -4953.9746 938.34875 -180 0
- ( 41.490139 5359.2661 1368.3491 ) ( 95.013245 5083.9165 1368.3491 ) ( 95.013245 5083.9165 784.34894 ) t7_concrete_bare_weathered_01_dark 128 128 -86.403809 -268.34869 0 0 lightmap_gray 16083.17 16384 3487.2898 -938.34875 0 0
- ( 95.013245 5083.9165 1368.3491 ) ( 200.53723 5104.4263 1368.3491 ) ( 200.53723 5104.4263 784.34894 ) t7_concrete_bare_weathered_01_dark 128 128 -170.23625 -268.34872 0 0 lightmap_gray 16082.833 -16384 -5007.5269 938.34875 180 0
+ ( 41.490139 5359.2661 782.34894 ) ( 95.013245 5083.9165 782.34894 ) ( 200.53723 5104.4263 782.34894 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16384.24 16383.832 3345.873 6067.7744 101 0
+ ( 176.97919 5099.8457 831.84894 ) ( 71.453613 5079.3379 831.84894 ) ( 17.931118 5354.6855 831.84894 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16384.135 16384.059 3345.9199 6043.8472 101 0
+ ( 337.53723 5104.4263 1373.3491 ) ( 284.01373 5379.7759 1373.3491 ) ( 284.01373 5379.7759 789.34894 ) t7_concrete_bare_dark_01_wet 128 128 0 -5 0 0 lightmap_gray 16083.166 16384 3507.7959 -943.34875 0 0
+ ( 147.01373 5379.7759 1368.3491 ) ( 41.490139 5359.2661 1368.3491 ) ( 41.490139 5359.2661 784.34894 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16082.774 -16384 -4953.9746 938.34875 -180 0
+ ( 41.490139 5359.2661 1368.3491 ) ( 95.013245 5083.9165 1368.3491 ) ( 95.013245 5083.9165 784.34894 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16083.17 16384 3487.2898 -938.34875 0 0
+ ( 95.013245 5083.9165 1368.3491 ) ( 200.53723 5104.4263 1368.3491 ) ( 200.53723 5104.4263 784.34894 ) t7_concrete_bare_dark_01_wet 128 128 0 0 0 0 lightmap_gray 16082.833 -16384 -5007.5269 938.34875 180 0
 }
 }
-// entity 7613
+// entity 7614
 {
 guid "{C2099EC1-0001-4000-8000-00000000EC01}"
 "classname" "script_struct"
-"angles" "0 54.3 0"
+"angles" "0 18.8992 0"
 "model" "p7_zm_batcave2099_electric_bat_cherry"
-"origin" "2282 2286 165"
+"origin" "2274.01 2271.49 165"
 "script_noteworthy" "specialty_electriccherry"
 "targetname" "zm_perk_machine"
 "_color" "1 0 0"
 }
-// entity 7614
+// entity 7615
 {
 guid "{7F515303-0034-11F2-A216-CC6146F8981A}"
 "classname" "build_light"
@@ -152888,7 +152903,7 @@ guid "{7F515303-0034-11F2-A216-CC6146F8981A}"
 "volumetricSampleCount" "8"
 "spawnflags" "84"
 }
-// entity 7615
+// entity 7616
 {
 guid "{742FD5D1-0428-11F2-A216-CC6146F8981A}"
 "classname" "build_light"
@@ -152896,39 +152911,7 @@ guid "{742FD5D1-0428-11F2-A216-CC6146F8981A}"
 "_color" "1 0.7647 0.2196"
 "angles" "33.6441 315.715 19.3524"
 "fov_outer" "60"
-"origin" "2323.17 2134.2 297.24"
-"radius" "150"
-"stops" "7"
-"ENABLE_FALLOFF" "1"
-"PRIMARY_NOSHADOWMAP" "1"
-"bake_intensity_scale" "1"
-"client_server" "ClientSide"
-"def_tile" "1 1"
-"excludeDedicated" "Off"
-"falloffdistance" "12"
-"far_edge" "0.949999988079071"
-"lightingstate1" "1"
-"lightingstate2" "1"
-"lightingstate3" "1"
-"lightingstate4" "1"
-"name" "light"
-"penumbraRadius" "1.5"
-"roundness" "0.5"
-"shadowUpdate" "Never"
-"shadowmapScale" "1"
-"superellipse" "0.75 1 0.75 1"
-"volumetricSampleCount" "8"
-"spawnflags" "84"
-}
-// entity 7616
-{
-guid "{742FD5D4-0428-11F2-A216-CC6146F8981A}"
-"classname" "build_light"
-"PRIMARY_TYPE" "PRIMARY_SPOT"
-"_color" "1 0.7647 0.2196"
-"angles" "61.9424 67.1135 153.299"
-"fov_outer" "60"
-"origin" "2304.15 2122.16 172.352"
+"origin" "2293.52 2171.33 308.52"
 "radius" "150"
 "stops" "7"
 "ENABLE_FALLOFF" "1"
@@ -152954,9 +152937,210 @@ guid "{742FD5D4-0428-11F2-A216-CC6146F8981A}"
 }
 // entity 7617
 {
+guid "{742FD5D4-0428-11F2-A216-CC6146F8981A}"
+"classname" "build_light"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"_color" "1 0.7647 0.2196"
+"angles" "359.87 14.2039 114.888"
+"fov_outer" "60"
+"origin" "2297.89 2181.54 166.882"
+"radius" "150"
+"stops" "7"
+"ENABLE_FALLOFF" "1"
+"PRIMARY_NOSHADOWMAP" "1"
+"bake_intensity_scale" "1"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"falloffdistance" "12"
+"far_edge" "0.949999988079071"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"name" "light"
+"penumbraRadius" "1.5"
+"roundness" "0.5"
+"shadowUpdate" "Never"
+"shadowmapScale" "1"
+"superellipse" "0.75 1 0.75 1"
+"volumetricSampleCount" "8"
+"spawnflags" "84"
+}
+// entity 7618
+{
 guid "{C2099D4F-0001-4000-8000-000000000005}"
 "classname" "misc_prefab"
 "angles" "0 157.775 0"
 "model" "_prefabs/zm/zm_batcave2099/vending_weapon_upgrade_spawnable.map"
 "origin" "-538.787 4729.03 902.686"
+}
+// entity 7619
+{
+guid "{4F450614-047D-11F2-A216-CC6146F8981A}"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"_color" "1 0.78 0.56"
+"angles" "358.973 338.1 70.2766"
+"exploderDisabled" "1"
+"exploderFade" "1"
+"exploder_count" "1"
+"exploder_index_0" "0 0 batcave_secret_lgts"
+"falloffdistance" "150"
+"fov_inner" "40"
+"fov_outer" "99"
+"name" "light_008"
+"origin" "1625.75 4773.67 697.263"
+"radius" "491"
+"stops" "2.99999976158142"
+"superellipse" "0.96 1 0.25 1"
+"targetname" "batcave_north_light"
+"ENABLE_FALLOFF" "1"
+"bake_intensity_scale" "1"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"far_edge" "0.949999988079071"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "1.5"
+"roundness" "0.5"
+"shadowUpdate" "Never"
+"shadowmapScale" "1"
+"volumetricSampleCount" "8"
+"spawnflags" "68"
+}
+// entity 7620
+{
+guid "{61B912D3-047E-11F2-A216-CC6146F8981A}"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"_color" "1 0.78 0.56"
+"angles" "2.51407 347.987 70.4048"
+"exploderDisabled" "1"
+"exploderFade" "1"
+"exploder_count" "1"
+"exploder_index_0" "0 0 batcave_secret_lgts"
+"falloffdistance" "150"
+"fov_inner" "40"
+"fov_outer" "99"
+"name" "light_009"
+"origin" "952.474 4819.18 860.348"
+"radius" "491"
+"stops" "2.99999976158142"
+"superellipse" "0.96 1 0.25 1"
+"targetname" "batcave_north_light"
+"ENABLE_FALLOFF" "1"
+"bake_intensity_scale" "1"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"far_edge" "0.949999988079071"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "1.5"
+"roundness" "0.5"
+"shadowUpdate" "Never"
+"shadowmapScale" "1"
+"volumetricSampleCount" "8"
+"spawnflags" "68"
+}
+// entity 7621
+{
+guid "{81E1904C-047E-11F2-A216-CC6146F8981A}"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"_color" "1 0.78 0.56"
+"angles" "353.254 11.4336 70.5965"
+"exploderDisabled" "1"
+"exploderFade" "1"
+"exploder_count" "1"
+"exploder_index_0" "0 0 batcave_secret_lgts"
+"falloffdistance" "150"
+"fov_inner" "40"
+"fov_outer" "99"
+"name" "light_010"
+"origin" "311.42 4802.98 1036.22"
+"radius" "491"
+"stops" "2.99999976158142"
+"superellipse" "0.96 1 0.25 1"
+"targetname" "batcave_north_light"
+"ENABLE_FALLOFF" "1"
+"bake_intensity_scale" "1"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"far_edge" "0.949999988079071"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "1.5"
+"roundness" "0.5"
+"shadowUpdate" "Never"
+"shadowmapScale" "1"
+"volumetricSampleCount" "8"
+"spawnflags" "68"
+}
+// entity 7622
+{
+guid "{99C3AEE1-047E-11F2-A216-CC6146F8981A}"
+"classname" "light"
+"PRIMARY_NOSHADOWMAP" "0"
+"PRIMARY_TYPE" "PRIMARY_SPOT"
+"_color" "1 0.78 0.56"
+"angles" "14.9145 75.3042 75.7695"
+"exploderDisabled" "1"
+"exploderFade" "1"
+"exploder_count" "1"
+"exploder_index_0" "0 0 batcave_secret_lgts"
+"falloffdistance" "150"
+"fov_inner" "40"
+"fov_outer" "99"
+"name" "light_011"
+"origin" "-142.706 4704.8 1075.63"
+"radius" "491"
+"stops" "2.99999976158142"
+"superellipse" "0.96 1 0.25 1"
+"targetname" "batcave_north_light"
+"ENABLE_FALLOFF" "1"
+"bake_intensity_scale" "1"
+"client_server" "ClientSide"
+"def_tile" "1 1"
+"excludeDedicated" "Off"
+"far_edge" "0.949999988079071"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"penumbraRadius" "1.5"
+"roundness" "0.5"
+"shadowUpdate" "Never"
+"shadowmapScale" "1"
+"volumetricSampleCount" "8"
+"spawnflags" "68"
+}
+// entity 7623
+{
+guid "{C12EE563-0484-11F2-A216-CC6146F8981A}"
+"classname" "script_model"
+"angles" "0.415882 343.923 -2.66051"
+"model" "p7_zm_batcave2099_bat_red_eyes"
+"origin" "2288.38 2612.22 -68.6456"
+"targetname" "batcave_bat"
+"_color" "1 0 0"
+"client_server" "ServerSide"
+"lightingstate1" "1"
+"lightingstate2" "1"
+"lightingstate3" "1"
+"lightingstate4" "1"
+"modelscale" "1"
+"shadow_casting" "1"
 }

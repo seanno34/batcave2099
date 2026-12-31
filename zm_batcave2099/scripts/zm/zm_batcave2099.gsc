@@ -33,7 +33,7 @@
 #precache( "triggerstring", "ZM_BATCAVE2099_CAR_READY" );
 #precache( "triggerstring", "ZM_BATCAVE2099_TRAP_ACTIVE" );
 #precache( "triggerstring", "ZM_BATCAVE2099_TRAP_WAIT" );
-#precache( "triggerstring", "ZM_BATCAVE2099_SECRET_BUY" );
+#precache( "triggerstring", "ZM_BATCAVE2099_SECRET_BUY", "5000" );
 #precache( "model", "veh_zm_batcave2099_batmobile_up" );
 #precache( "model", "p7_crate_plastic_tech_01" );
 #precache( "model", "p7_zm_batcave2099_bat_turret" );
@@ -68,7 +68,7 @@ function autoexec batcave2099_clientfields()
 	clientfield::register( "world", "batcave_restore_flash", 1, 1, "int" );
 	clientfield::register( "world", "batcave_pool_lights", 1, 1, "int" );
 	clientfield::register( "world", "batcave_tunnel_lights", 1, 1, "int" );
-	clientfield::register( "world", "batcave_ledge_lights", 1, 1, "int" );
+	clientfield::register( "world", "batcave_secret_lights", 1, 1, "int" );
 	clientfield::register( "allplayers", "batcave_flashlight", 1, 1, "int" );
 }
 
@@ -1728,21 +1728,10 @@ function batcave2099_batmobile_beam()
 
 function batcave2099_power_lights()
 {
-	lights = [];
-	for ( i = 0; i < 40; i++ )
+	for ( i = 0; i < 50; i++ )
 	{
-		lights = GetEntArray( "batcave_power_light", "targetname" );
-		if ( lights.size > 0 )
-		{
-			break;
-		}
+		batcave2099_hide_power_lights();
 		wait 0.1;
-	}
-
-	foreach ( light in lights )
-	{
-		light.batcave_power_origin = light.origin;
-		light.origin = light.origin + ( 0, 0, -20000 );
 	}
 
 	trig = batcave2099_main_power_trigger();
@@ -1754,6 +1743,29 @@ function batcave2099_power_lights()
 	level flag::wait_till( "power_on" );
 	wait 0.2;
 
+	for ( i = 0; i < 30; i++ )
+	{
+		batcave2099_show_power_lights();
+		wait 0.1;
+	}
+}
+
+function batcave2099_hide_power_lights()
+{
+	lights = GetEntArray( "batcave_power_light", "targetname" );
+	foreach ( light in lights )
+	{
+		if ( !isdefined( light.batcave_power_origin ) )
+		{
+			light.batcave_power_origin = light.origin;
+			light.origin = light.origin + ( 0, 0, -20000 );
+		}
+	}
+}
+
+function batcave2099_show_power_lights()
+{
+	lights = GetEntArray( "batcave_power_light", "targetname" );
 	foreach ( light in lights )
 	{
 		if ( isdefined( light.batcave_power_origin ) )
@@ -3229,9 +3241,14 @@ function batcave2099_secret_wall()
 	door = GetEnt( "batcave_secret_door", "targetname" );
 	stand = GetEnt( "batcave_secret_stand", "targetname" );
 	panel = GetEnt( "batcave_secret_panel", "targetname" );
+	panelModel = GetEnt( "batcave_secret_panel_model", "targetname" );
 	if ( !isdefined( door ) || !isdefined( stand ) || !isdefined( panel ) )
 	{
 		return;
+	}
+	if ( isdefined( panelModel ) )
+	{
+		panelModel NotSolid();
 	}
 
 	door NotSolid();
@@ -3265,6 +3282,7 @@ function batcave2099_secret_wall()
 	trig Delete();
 	level.batcave_secret_bought = true;
 	level notify( "batcave_secret_bought" );
+	exploder::exploder( "batcave_secret_lgts" );
 	if ( isdefined( chalk ) )
 	{
 		chalk Hide();
@@ -3272,6 +3290,10 @@ function batcave2099_secret_wall()
 	}
 	panel PlaySound( "batcave_armored_door_open" );
 	panel MoveTo( panel.origin + ( 0, 80, 0 ), 2.8 );
+	if ( isdefined( panelModel ) )
+	{
+		panelModel MoveTo( panelModel.origin + ( 0, 80, 0 ), 2.8 );
+	}
 	door RotateYaw( 180, 2.8 );
 	panel waittill( "movedone" );
 	level.batcave_secret_open = true;
@@ -3337,7 +3359,7 @@ function batcave2099_secret_ledges()
 
 	for ( i = 0; i < 40; i++ )
 	{
-		if ( isdefined( GetEnt( "batcave_ledge_east", "targetname" ) ) && GetEntArray( "batcave_pap_light", "targetname" ).size > 0 )
+		if ( isdefined( GetEnt( "batcave_ledge_east", "targetname" ) ) )
 		{
 			break;
 		}
@@ -3345,20 +3367,16 @@ function batcave2099_secret_ledges()
 	}
 
 	batcave2099_retract_ledge( "batcave_ledge_east", ( 0, 390, 0 ) );
-	batcave2099_retract_ledge( "batcave_ledge_mide", ( 43.7, 120.1, 0 ) );
-	batcave2099_retract_ledge( "batcave_ledge_midw", ( 56.1, 154, 0 ) );
+	batcave2099_retract_ledge( "batcave_ledge_mide", ( 73.9, 203.0, 0 ) );
+	batcave2099_retract_ledge( "batcave_ledge_midw", ( 67.1, 184.2, 0 ) );
 	batcave2099_retract_ledge( "batcave_ledge_west", ( 73.8, 202.9, 0 ) );
-
-	batcave2099_store_lights( "batcave_pap_light" );
-	level thread batcave2099_secret_lights_stay_off();
 
 	while ( !isdefined( level.batcave_secret_bought ) || !level.batcave_secret_bought )
 	{
 		wait 0.1;
 	}
 
-	level clientfield::set( "batcave_ledge_lights", 1 );
-	batcave2099_show_lights( "batcave_pap_light" );
+	exploder::exploder( "batcave_secret_lgts" );
 	batcave2099_extend_ledge( "batcave_ledge_east" );
 	batcave2099_extend_ledge( "batcave_ledge_mide" );
 	batcave2099_extend_ledge( "batcave_ledge_midw" );
@@ -3387,47 +3405,3 @@ function batcave2099_extend_ledge( name )
 	ledge MoveTo( ledge.batcave_extend_origin, 2.8, 0.4, 0.4 );
 }
 
-function batcave2099_secret_lights_stay_off()
-{
-	level flag::wait_till( "power_on" );
-	wait 0.35;
-	if ( isdefined( level.batcave_secret_bought ) && level.batcave_secret_bought )
-	{
-		return;
-	}
-	batcave2099_hide_lights( "batcave_pap_light" );
-}
-
-function batcave2099_store_lights( name )
-{
-	lights = GetEntArray( name, "targetname" );
-	foreach ( light in lights )
-	{
-		light.batcave_light_origin = light.origin;
-		light.origin = light.origin + ( 0, 0, -20000 );
-	}
-}
-
-function batcave2099_hide_lights( name )
-{
-	lights = GetEntArray( name, "targetname" );
-	foreach ( light in lights )
-	{
-		if ( isdefined( light.batcave_light_origin ) )
-		{
-			light.origin = light.batcave_light_origin + ( 0, 0, -20000 );
-		}
-	}
-}
-
-function batcave2099_show_lights( name )
-{
-	lights = GetEntArray( name, "targetname" );
-	foreach ( light in lights )
-	{
-		if ( isdefined( light.batcave_light_origin ) )
-		{
-			light.origin = light.batcave_light_origin;
-		}
-	}
-}

@@ -52,7 +52,7 @@
 #precache( "fx", "_t6/misc/fx_zombie_cola_dtap_on" );
 #precache( "fx", "dlc1/castle/fx_castle_electric_cherry_down" );
 #precache( "material", ELECTRIC_CHERRY_SHADER );
-#precache( "string", "ZM_BATCAVE2099_ELECTRIC_CHERRY" );
+#precache( "triggerstring", "ZM_BATCAVE2099_ELECTRIC_CHERRY", "2000" );
 #precache( "model", ELECTRIC_CHERRY_MACHINE_ACTIVE_MODEL );
 
 #namespace zm_perk_electric_cherry;
